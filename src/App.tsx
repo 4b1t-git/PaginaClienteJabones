@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { CartDrawer } from './components/CartDrawer'
 import { CheckoutModal } from './components/CheckoutModal'
 import {
@@ -18,25 +18,33 @@ import { Reveal } from './components/Reveal'
 import {
   CART_STORAGE_KEY,
   CATALOG_STORAGE_KEY,
-  getDemoProducts,
-  localizeStoredProducts,
+  demoProducts,
+  getInitialCatalogOverrides,
+  LEGACY_CATALOG_STORAGE_KEY,
   restoreStoredCart,
 } from './data/products'
 import { useNow } from './hooks/useNow'
 import { usePersistentState } from './hooks/usePersistentState'
 import type { CartItem, Product } from './types'
 import { addProductToCart } from './utils/cart'
+import {
+  applyCatalogOverrides,
+  sanitizeCatalogOverrides,
+  type CatalogOverrides,
+  type ProductOverrides,
+} from './utils/catalogOverrides'
 import { formatDispatchDate, getDailySelection, getNextWednesdayISO } from './utils/dates'
 
 const DAILY_SELECTION_START = new Date(2026, 8, 23).getTime()
 const DAILY_SELECTION_FIRST_PRODUCT_ID = 'rosa-carmesi'
 
 export default function App() {
-  const [products, setProducts] = usePersistentState<Product[]>(
+  const [catalogOverrides, setCatalogOverrides] = usePersistentState<CatalogOverrides>(
     CATALOG_STORAGE_KEY,
-    getDemoProducts,
-    localizeStoredProducts,
+    getInitialCatalogOverrides,
+    sanitizeCatalogOverrides,
   )
+  const products = useMemo(() => applyCatalogOverrides(demoProducts, catalogOverrides), [catalogOverrides])
   const [cart, setCart] = usePersistentState<CartItem[]>(CART_STORAGE_KEY, () => [], restoreStoredCart)
   const [cartOpen, setCartOpen] = useState(false)
   const [inventoryOpen, setInventoryOpen] = useState(false)
@@ -49,6 +57,14 @@ export default function App() {
 
   useEffect(() => () => window.clearTimeout(addedHighlightTimer.current), [])
 
+  useEffect(() => {
+    try {
+      window.localStorage.removeItem(LEGACY_CATALOG_STORAGE_KEY)
+    } catch {
+      // Storage can be unavailable; the legacy key is then simply left alone.
+    }
+  }, [])
+
   const dispatchDate = formatDispatchDate(getNextWednesdayISO())
   const lines = cart.flatMap((item) => {
     const product = products.find((candidate) => candidate.id === item.productId)
@@ -60,7 +76,7 @@ export default function App() {
     firstDailyProductIndex > 0
       ? [...products.slice(firstDailyProductIndex), ...products.slice(0, firstDailyProductIndex)]
       : products
-  const dailyProduct = getDailySelection(dailyRotation, now, DAILY_SELECTION_START) ?? getDemoProducts()[0]
+  const dailyProduct = getDailySelection(dailyRotation, now, DAILY_SELECTION_START) ?? demoProducts[0]
 
   const addToCart = (product: Product) => {
     const { outcome, cart: nextCart } = addProductToCart(cart, product, now)
@@ -91,8 +107,8 @@ export default function App() {
     )
   }
 
-  const updateProduct = (productId: string, patch: Partial<Product>) => {
-    setProducts((current) => current.map((product) => (product.id === productId ? { ...product, ...patch } : product)))
+  const updateProduct = (productId: string, patch: ProductOverrides) => {
+    setCatalogOverrides((current) => ({ ...current, [productId]: { ...current[productId], ...patch } }))
   }
 
   const featuredProduct = products.find((product) => product.id === 'citrus-sun') ?? products[0]
@@ -163,7 +179,7 @@ export default function App() {
         now={now}
         onClose={() => setInventoryOpen(false)}
         onUpdate={updateProduct}
-        onReset={() => setProducts(getDemoProducts())}
+        onReset={() => setCatalogOverrides(getInitialCatalogOverrides())}
       />
       <QuickViewModal product={quickView} now={now} onClose={() => setQuickView(null)} onAdd={addToCart} />
       <CheckoutModal

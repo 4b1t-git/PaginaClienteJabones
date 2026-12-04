@@ -1,6 +1,7 @@
 import { useId } from 'react'
 import { useOverlayFocus } from '../hooks/useOverlayFocus'
 import type { Product, ProductStatus } from '../types'
+import type { ProductOverrides } from '../utils/catalogOverrides'
 import { getEffectiveStatus, statusLabel } from '../utils/catalog'
 import { CloseIcon, SlidersIcon } from './Icons'
 
@@ -9,7 +10,7 @@ interface InventoryEditorProps {
   products: Product[]
   now: number
   onClose: () => void
-  onUpdate: (productId: string, patch: Partial<Product>) => void
+  onUpdate: (productId: string, patch: ProductOverrides) => void
   onReset: () => void
 }
 
@@ -127,7 +128,7 @@ export const InventoryEditor = ({ open, products, now, onClose, onUpdate, onRese
                       value={toLocalDateTime(product.availableAt)}
                       onChange={(event) => {
                         const date = event.target.value ? new Date(event.target.value) : null
-                        onUpdate(product.id, { availableAt: date ? date.toISOString() : undefined })
+                        onUpdate(product.id, { availableAt: date ? date.toISOString() : null })
                       }}
                     />
                   </label>

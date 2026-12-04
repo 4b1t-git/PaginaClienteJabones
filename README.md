@@ -48,8 +48,10 @@ Cada pull request ejecuta formato, lint, typecheck, tests y build en GitHub Acti
 
 Claves de almacenamiento local:
 
-- `field-and-form.catalog.v1`
-- `field-and-form.cart.v1`
+- `field-and-form.catalog-overrides.v2`: solo guarda los cambios hechos en el editor de inventario (nombre, precio, peso, existencias, estado y fecha). El catálogo base siempre se lee desde `src/data/products.ts`, así que un jabón nuevo aparece automáticamente para todos los visitantes.
+- `field-and-form.cart.v1`: contenido del carrito.
+
+La versión anterior guardaba el catálogo completo en `field-and-form.catalog.v1`; esa clave se elimina al cargar la página.
 
 Elimina estas claves desde las herramientas de desarrollo del navegador para borrar todos los datos guardados del prototipo.
 
