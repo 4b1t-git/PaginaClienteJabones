@@ -12,7 +12,10 @@ const focusableSelector = [
 export const useOverlayFocus = (active: boolean, onClose: () => void) => {
   const panelRef = useRef<HTMLDivElement>(null)
   const closeRef = useRef(onClose)
-  closeRef.current = onClose
+
+  useEffect(() => {
+    closeRef.current = onClose
+  }, [onClose])
 
   useEffect(() => {
     if (!active) return

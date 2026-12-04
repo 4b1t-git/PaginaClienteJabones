@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react'
+import { useId, useState } from 'react'
 import { useOverlayFocus } from '../hooks/useOverlayFocus'
 import type { Product } from '../types'
 import { formatAvailability, formatPrice, getEffectiveStatus, isProductPurchasable, statusLabel } from '../utils/catalog'
@@ -21,13 +21,17 @@ const galleryViewLabels = [
 
 export const QuickViewModal = ({ product, now, onClose, onAdd }: QuickViewModalProps) => {
   const titleId = useId()
-  const [selectedImageIndex, setSelectedImageIndex] = useState(0)
-  const panelRef = useOverlayFocus(Boolean(product), onClose)
+  const [selectedImage, setSelectedImage] = useState({ productId: '', index: 0 })
+  const close = () => {
+    setSelectedImage({ productId: '', index: 0 })
+    onClose()
+  }
+  const panelRef = useOverlayFocus(Boolean(product), close)
   const galleryImages = product?.images?.length ? product.images : product ? [product.image] : []
 
-  useEffect(() => {
-    setSelectedImageIndex(0)
-  }, [product?.id])
+  // The selection belongs to one product, so opening another product starts on its first photo.
+  const selectedImageIndex = selectedImage.productId === product?.id ? selectedImage.index : 0
+  const setSelectedImageIndex = (index: number) => setSelectedImage({ productId: product?.id ?? '', index })
 
   if (!product) return null
 
@@ -38,9 +42,9 @@ export const QuickViewModal = ({ product, now, onClose, onAdd }: QuickViewModalP
   const selectedViewLabel = galleryViewLabels[activeImageIndex] ?? `foto ${activeImageIndex + 1}`
 
   return (
-    <div className="overlay overlay--center" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
+    <div className="overlay overlay--center" onMouseDown={(event) => event.target === event.currentTarget && close()}>
       <div className="quick-view" role="dialog" aria-modal="true" aria-labelledby={titleId} ref={panelRef} tabIndex={-1}>
-        <button className="icon-button overlay__close" type="button" onClick={onClose} aria-label="Cerrar detalles del producto">
+        <button className="icon-button overlay__close" type="button" onClick={close} aria-label="Cerrar detalles del producto">
           <CloseIcon />
         </button>
         <div className={`quick-view__media${hasGallery ? ' quick-view__media--gallery' : ''}`}>

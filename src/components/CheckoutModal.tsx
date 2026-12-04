@@ -20,13 +20,13 @@ interface Confirmation {
 
 export const CheckoutModal = ({ open, lines, dispatchDate, onClose, onOrderComplete }: CheckoutModalProps) => {
   const titleId = useId()
-  const panelRef = useOverlayFocus(open, onClose)
-  const confirmationTitleRef = useRef<HTMLHeadingElement>(null)
   const [confirmation, setConfirmation] = useState<Confirmation | null>(null)
-
-  useEffect(() => {
-    if (open) setConfirmation(null)
-  }, [open])
+  const close = () => {
+    setConfirmation(null)
+    onClose()
+  }
+  const panelRef = useOverlayFocus(open, close)
+  const confirmationTitleRef = useRef<HTMLHeadingElement>(null)
 
   useEffect(() => {
     if (confirmation) confirmationTitleRef.current?.focus()
@@ -53,9 +53,9 @@ export const CheckoutModal = ({ open, lines, dispatchDate, onClose, onOrderCompl
   }
 
   return (
-    <div className="overlay overlay--center" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
+    <div className="overlay overlay--center" onMouseDown={(event) => event.target === event.currentTarget && close()}>
       <div className="checkout" role="dialog" aria-modal="true" aria-labelledby={titleId} ref={panelRef} tabIndex={-1}>
-        <button className="icon-button overlay__close" type="button" onClick={onClose} aria-label="Cerrar proceso de compra">
+        <button className="icon-button overlay__close" type="button" onClick={close} aria-label="Cerrar proceso de compra">
           <CloseIcon />
         </button>
         {confirmation ? (
@@ -72,7 +72,7 @@ export const CheckoutModal = ({ open, lines, dispatchDate, onClose, onOrderCompl
               <div><dt>Subtotal de demostración</dt><dd>{formatMoney(confirmation.subtotal)}</dd></div>
               <div><dt>Fecha de envío ilustrativa</dt><dd>{dispatchDate}</dd></div>
             </dl>
-            <button className="button button--dark" type="button" onClick={onClose}>Volver a la tienda</button>
+            <button className="button button--dark" type="button" onClick={close}>Volver a la tienda</button>
           </div>
         ) : (
           <>
