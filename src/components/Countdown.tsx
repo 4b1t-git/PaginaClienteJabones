@@ -22,7 +22,10 @@ export const Countdown = ({ availableAt, now, compact = false }: CountdownProps)
   ] as const
 
   return (
-    <div className={`countdown ${compact ? 'countdown--compact' : ''}`} aria-label="Tiempo restante hasta que esté disponible">
+    <div
+      className={`countdown ${compact ? 'countdown--compact' : ''}`}
+      aria-label="Tiempo restante hasta que esté disponible"
+    >
       {units.map(([label, value]) => (
         <span className="countdown__unit" key={label}>
           <strong>{String(value).padStart(2, '0')}</strong>

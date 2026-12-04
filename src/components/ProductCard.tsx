@@ -1,6 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Product } from '../types'
-import { formatAvailability, formatPrice, getEffectiveStatus, isProductPurchasable, statusLabel } from '../utils/catalog'
+import {
+  formatAvailability,
+  formatPrice,
+  getEffectiveStatus,
+  isProductPurchasable,
+  statusLabel,
+} from '../utils/catalog'
 import { ArrowIcon, PlusIcon } from './Icons'
 import { Countdown } from './Countdown'
 
@@ -19,8 +25,8 @@ export const ProductCard = ({ product, now, added, onQuickView, onAdd }: Product
   const [activeImageIndex, setActiveImageIndex] = useState(0)
   const [hovered, setHovered] = useState(false)
   const [loadedImages, setLoadedImages] = useState<string[]>([])
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(() =>
-    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   )
   const timerRef = useRef<number | undefined>(undefined)
 
@@ -40,12 +46,8 @@ export const ProductCard = ({ product, now, added, onQuickView, onAdd }: Product
   }, [])
 
   useEffect(() => {
-    if (
-      !hovered ||
-      prefersReducedMotion ||
-      galleryImages.length < 2 ||
-      loadedImages.length < galleryImages.length
-    ) return
+    if (!hovered || prefersReducedMotion || galleryImages.length < 2 || loadedImages.length < galleryImages.length)
+      return
 
     timerRef.current = window.setTimeout(() => {
       setActiveImageIndex((current) => (current + 1) % galleryImages.length)
@@ -84,13 +86,15 @@ export const ProductCard = ({ product, now, added, onQuickView, onAdd }: Product
               alt={index === 0 ? product.imageAlt : ''}
               aria-hidden={index === 0 ? undefined : true}
               onLoad={() => {
-                setLoadedImages((current) => current.includes(image) ? current : [...current, image])
+                setLoadedImages((current) => (current.includes(image) ? current : [...current, image]))
               }}
               key={image}
             />
           ))}
         </span>
-        <span className="product-card__view">Vista rápida <ArrowIcon /></span>
+        <span className="product-card__view">
+          Vista rápida <ArrowIcon />
+        </span>
       </button>
       <div className="product-card__body">
         <div className="product-card__heading">

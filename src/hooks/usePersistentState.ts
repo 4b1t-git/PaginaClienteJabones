@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-export const usePersistentState = <T,>(key: string, fallback: () => T, restore = (stored: T) => stored) => {
+export const usePersistentState = <T>(key: string, fallback: () => T, restore = (stored: T) => stored) => {
   const [value, setValue] = useState<T>(() => {
     try {
       const stored = window.localStorage.getItem(key)

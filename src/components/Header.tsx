@@ -33,7 +33,9 @@ export const Header = ({ cartCount, onOpenCart, onOpenInventory }: HeaderProps) 
       </div>
       <header className="site-header">
         <a className="brand" href="#top" aria-label="Inicio de LinaNaturals" onClick={closeMenu}>
-          <span className="brand__mark" aria-hidden="true">LN</span>
+          <span className="brand__mark" aria-hidden="true">
+            LN
+          </span>
           <span className="brand__name">LinaNaturals</span>
         </a>
 
@@ -52,7 +54,12 @@ export const Header = ({ cartCount, onOpenCart, onOpenInventory }: HeaderProps) 
           <button className="header-action cart-button" type="button" onClick={onOpenCart}>
             <BagIcon />
             <span>Carrito</span>
-            <span className="cart-count" aria-label={`${cartCount} ${cartCount === 1 ? 'artículo' : 'artículos'} en el carrito`}>{cartCount}</span>
+            <span
+              className="cart-count"
+              aria-label={`${cartCount} ${cartCount === 1 ? 'artículo' : 'artículos'} en el carrito`}
+            >
+              {cartCount}
+            </span>
           </button>
           <button
             className="icon-button menu-toggle"
@@ -69,10 +76,18 @@ export const Header = ({ cartCount, onOpenCart, onOpenInventory }: HeaderProps) 
 
         <div id="mobile-navigation" className={`mobile-nav ${menuOpen ? 'is-open' : ''}`}>
           <nav aria-label="Navegación móvil">
-            <a href="#shop" onClick={closeMenu}>Ver el lote</a>
-            <a href="#method" onClick={closeMenu}>Nuestro método</a>
-            <a href="#dispatch" onClick={closeMenu}>Envíos</a>
-            <a href="#journal" onClick={closeMenu}>Notas de campo</a>
+            <a href="#shop" onClick={closeMenu}>
+              Ver el lote
+            </a>
+            <a href="#method" onClick={closeMenu}>
+              Nuestro método
+            </a>
+            <a href="#dispatch" onClick={closeMenu}>
+              Envíos
+            </a>
+            <a href="#journal" onClick={closeMenu}>
+              Notas de campo
+            </a>
           </nav>
           <button
             type="button"

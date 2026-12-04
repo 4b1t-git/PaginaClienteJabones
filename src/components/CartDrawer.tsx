@@ -48,10 +48,19 @@ export const CartDrawer = ({
 
   return (
     <div className="overlay" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
-      <div className="drawer drawer--cart" role="dialog" aria-modal="true" aria-labelledby={titleId} ref={panelRef} tabIndex={-1}>
+      <div
+        className="drawer drawer--cart"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        ref={panelRef}
+        tabIndex={-1}
+      >
         <div className="drawer__header">
           <div>
-            <p className="eyebrow"><BagIcon /> Tu selección</p>
+            <p className="eyebrow">
+              <BagIcon /> Tu selección
+            </p>
             <h2 id={titleId}>Carrito</h2>
           </div>
           <button className="icon-button" type="button" onClick={onClose} aria-label="Cerrar carrito">
@@ -64,7 +73,9 @@ export const CartDrawer = ({
             <span aria-hidden="true">○</span>
             <h3>Tu carrito está vacío.</h3>
             <p>Elige una barra del lote actual y la guardaremos aquí para ti.</p>
-            <a className="button button--dark" href="#shop" onClick={onClose}>Ver el lote</a>
+            <a className="button button--dark" href="#shop" onClick={onClose}>
+              Ver el lote
+            </a>
           </div>
         ) : (
           <>
@@ -94,7 +105,11 @@ export const CartDrawer = ({
                       )}
                       <div className="cart-line__actions">
                         <div className="quantity-control" aria-label={`Cantidad de ${product.name}`}>
-                          <button type="button" onClick={() => onQuantityChange(product.id, quantity - 1)} aria-label={`Disminuir la cantidad de ${product.name}`}>
+                          <button
+                            type="button"
+                            onClick={() => onQuantityChange(product.id, quantity - 1)}
+                            aria-label={`Disminuir la cantidad de ${product.name}`}
+                          >
                             <MinusIcon />
                           </button>
                           <span aria-live="polite">{quantity}</span>
@@ -107,7 +122,9 @@ export const CartDrawer = ({
                             <PlusIcon />
                           </button>
                         </div>
-                        <button className="remove-button" type="button" onClick={() => onRemove(product.id)}>Eliminar</button>
+                        <button className="remove-button" type="button" onClick={() => onRemove(product.id)}>
+                          Eliminar
+                        </button>
                       </div>
                     </div>
                   </article>
@@ -118,15 +135,29 @@ export const CartDrawer = ({
             <div className="drawer__footer cart-footer">
               <div className="dispatch-note">
                 <TruckIcon />
-                <p><strong>Próximo envío</strong><span>{dispatchDate}</span></p>
+                <p>
+                  <strong>Próximo envío</strong>
+                  <span>{dispatchDate}</span>
+                </p>
               </div>
               <div className="subtotal">
                 <span>Subtotal</span>
                 <strong>{hasPendingPrice ? 'Por calcular' : formatMoney(subtotal)}</strong>
               </div>
-              <p className="cart-footer__fineprint">Los impuestos y las tarifas de envío no se calculan en este prototipo.</p>
-              {hasUnavailable && <p className="form-error">Elimina o ajusta los artículos no disponibles antes de finalizar la compra.</p>}
-              <button className="button button--dark button--full" type="button" disabled={hasUnavailable} onClick={onCheckout}>
+              <p className="cart-footer__fineprint">
+                Los impuestos y las tarifas de envío no se calculan en este prototipo.
+              </p>
+              {hasUnavailable && (
+                <p className="form-error">
+                  Elimina o ajusta los artículos no disponibles antes de finalizar la compra.
+                </p>
+              )}
+              <button
+                className="button button--dark button--full"
+                type="button"
+                disabled={hasUnavailable}
+                onClick={onCheckout}
+              >
                 Finalizar compra de demostración
               </button>
             </div>

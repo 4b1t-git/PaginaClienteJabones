@@ -32,7 +32,11 @@ const DAILY_SELECTION_START = new Date(2026, 8, 23).getTime()
 const DAILY_SELECTION_FIRST_PRODUCT_ID = 'rosa-carmesi'
 
 export default function App() {
-  const [products, setProducts] = usePersistentState<Product[]>(CATALOG_STORAGE_KEY, getDemoProducts, localizeStoredProducts)
+  const [products, setProducts] = usePersistentState<Product[]>(
+    CATALOG_STORAGE_KEY,
+    getDemoProducts,
+    localizeStoredProducts,
+  )
   const [cart, setCart] = usePersistentState<CartItem[]>(CART_STORAGE_KEY, () => [], restoreStoredCart)
   const [cartOpen, setCartOpen] = useState(false)
   const [inventoryOpen, setInventoryOpen] = useState(false)
@@ -49,9 +53,10 @@ export default function App() {
   })
   const cartCount = lines.reduce((total, line) => total + line.quantity, 0)
   const firstDailyProductIndex = products.findIndex((product) => product.id === DAILY_SELECTION_FIRST_PRODUCT_ID)
-  const dailyRotation = firstDailyProductIndex > 0
-    ? [...products.slice(firstDailyProductIndex), ...products.slice(0, firstDailyProductIndex)]
-    : products
+  const dailyRotation =
+    firstDailyProductIndex > 0
+      ? [...products.slice(firstDailyProductIndex), ...products.slice(0, firstDailyProductIndex)]
+      : products
   const dailyProduct = getDailySelection(dailyRotation, now, DAILY_SELECTION_START) ?? getDemoProducts()[0]
 
   const addToCart = (product: Product) => {
@@ -63,9 +68,7 @@ export default function App() {
       if (existing) {
         if (existing.quantity >= product.stock) return current
         added = true
-        return current.map((item) =>
-          item.productId === product.id ? { ...item, quantity: item.quantity + 1 } : item,
-        )
+        return current.map((item) => (item.productId === product.id ? { ...item, quantity: item.quantity + 1 } : item))
       }
       added = true
       return [...current, { productId: product.id, quantity: 1 }]
@@ -91,21 +94,21 @@ export default function App() {
     if (!product) return
     const nextQuantity = Math.max(1, Math.min(quantity, Math.max(product.stock, 1)))
     setCart((current) =>
-      current.map((item) => item.productId === productId ? { ...item, quantity: nextQuantity } : item),
+      current.map((item) => (item.productId === productId ? { ...item, quantity: nextQuantity } : item)),
     )
   }
 
   const updateProduct = (productId: string, patch: Partial<Product>) => {
-    setProducts((current) =>
-      current.map((product) => product.id === productId ? { ...product, ...patch } : product),
-    )
+    setProducts((current) => current.map((product) => (product.id === productId ? { ...product, ...patch } : product)))
   }
 
   const featuredProduct = products.find((product) => product.id === 'citrus-sun') ?? products[0]
 
   return (
     <>
-      <a className="skip-link" href="#main-content">Saltar al contenido principal</a>
+      <a className="skip-link" href="#main-content">
+        Saltar al contenido principal
+      </a>
       <Header
         cartCount={cartCount}
         onOpenCart={() => setCartOpen(true)}
@@ -117,8 +120,14 @@ export default function App() {
 
         <section className="catalog section-shell" id="shop" aria-labelledby="catalog-title">
           <Reveal className="catalog__heading">
-            <div><p className="section-index">El lote actual / 02</p><h2 id="catalog-title">Jabones con sentido de pertenencia.</h2></div>
-            <p>Barras cortadas a mano, con pequeñas variaciones de color, borde y detalles botánicos. Justo como deben ser.</p>
+            <div>
+              <p className="section-index">El lote actual / 02</p>
+              <h2 id="catalog-title">Jabones con sentido de pertenencia.</h2>
+            </div>
+            <p>
+              Barras cortadas a mano, con pequeñas variaciones de color, borde y detalles botánicos. Justo como deben
+              ser.
+            </p>
           </Reveal>
           <div className="product-grid">
             {products.map((product, index) => (
@@ -171,7 +180,9 @@ export default function App() {
         onClose={() => setCheckoutOpen(false)}
         onOrderComplete={() => setCart([])}
       />
-      <div className="sr-only" aria-live="polite" aria-atomic="true">{notice}</div>
+      <div className="sr-only" aria-live="polite" aria-atomic="true">
+        {notice}
+      </div>
     </>
   )
 }

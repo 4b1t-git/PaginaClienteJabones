@@ -14,7 +14,7 @@ const NOCHE_MINERAL_ID = 'noche-mineral'
 const LEGACY_ROSA_CARMESI_ID = 'olive-leaf'
 
 const futureDate = (days: number, hours = 0) =>
-  new Date(Date.now() + ((days * 24 + hours) * 60 * 60 * 1000)).toISOString()
+  new Date(Date.now() + (days * 24 + hours) * 60 * 60 * 1000).toISOString()
 
 export const getDemoProducts = (): Product[] => [
   {
@@ -203,7 +203,8 @@ export const getDemoProducts = (): Product[] => [
       'Sin fragancia y extra suave, con avena coloidal y manteca de cacao para una espuma delicada y cremosa.',
     story:
       'Creada para rutinas tranquilas: sin aceites esenciales, sin color añadido y con una fórmula deliberadamente breve.',
-    ingredients: 'Aceites saponificados de oliva y coco, manteca de cacao, leche de avena, avena coloidal y manzanilla.',
+    ingredients:
+      'Aceites saponificados de oliva y coco, manteca de cacao, leche de avena, avena coloidal y manzanilla.',
     weight: '105 g / 3,7 oz',
     price: 13,
     stock: 5,
@@ -216,8 +217,7 @@ export const getDemoProducts = (): Product[] => [
     id: 'charcoal-pine',
     name: 'Bosque nocturno',
     subtitle: 'Carbón activado · pino · pimienta negra',
-    description:
-      'Una barra oscura con aroma a bosque, carbón activado y un toque intenso de pimienta negra.',
+    description: 'Una barra oscura con aroma a bosque, carbón activado y un toque intenso de pimienta negra.',
     story:
       'Marmoleada a mano en moldes pequeños, para que cada corte tenga un patrón de cielo nocturno ligeramente distinto.',
     ingredients: 'Aceites saponificados de oliva y coco, carbón activado, pino, abeto y pimienta negra.',
@@ -233,10 +233,8 @@ export const getDemoProducts = (): Product[] => [
     id: 'citrus-sun',
     name: 'Sol cítrico',
     subtitle: 'Cúrcuma · naranja dulce · petitgrain',
-    description:
-      'Una barra dorada y luminosa con cúrcuma cálida y el frescor verde de las hojas cítricas.',
-    story:
-      'Una barra para la mañana inspirada en todo el huerto de cítricos: fruta, hoja y rama leñosa.',
+    description: 'Una barra dorada y luminosa con cúrcuma cálida y el frescor verde de las hojas cítricas.',
+    story: 'Una barra para la mañana inspirada en todo el huerto de cítricos: fruta, hoja y rama leñosa.',
     ingredients: 'Aceites saponificados de oliva y coco, cúrcuma, naranja dulce, petitgrain y litsea.',
     weight: '110 g / 3,9 oz',
     price: 14,
@@ -251,8 +249,7 @@ export const getDemoProducts = (): Product[] => [
     id: 'lavender-mist',
     name: 'Bruma de lavanda',
     subtitle: 'Lavanda · raíz de ancusa · caolín',
-    description:
-      'Una barra violeta de tono tenue, con espuma aterciopelada y un aroma limpio a lavanda, nunca dulce.',
+    description: 'Una barra violeta de tono tenue, con espuma aterciopelada y un aroma limpio a lavanda, nunca dulce.',
     story:
       'Teñida únicamente con aceite infusionado con raíz de ancusa, que cambia de azul a violeta mientras la barra se cura.',
     ingredients: 'Aceites saponificados de oliva y coco, caolín, raíz de ancusa y lavanda.',
@@ -306,22 +303,23 @@ export const localizeStoredProducts = (products: Product[]) => {
       product.id === JARDIN_VIOLETA_ID ||
       product.id === NOCHE_MINERAL_ID
 
-    return [{
-      ...product,
-      image: hasManagedPhotoGallery ? localized.image : image,
-      images: hasManagedPhotoGallery ? localized.images : images,
-      name: hasLegacyName ? localized.name : product.name,
-      subtitle: localized.subtitle,
-      description: localized.description,
-      story: localized.story,
-      ingredients: localized.ingredients,
-      weight: hasLegacyName || product.weight === undefined ? localized.weight : product.weight,
-      price: product.price === undefined ? localized.price : product.price,
-      stock: hasPreviousMareaStock || hasPreviousJardinStock || hasPreviousNocheStock
-        ? localized.stock
-        : product.stock,
-      imageAlt: localized.imageAlt,
-    }]
+    return [
+      {
+        ...product,
+        image: hasManagedPhotoGallery ? localized.image : image,
+        images: hasManagedPhotoGallery ? localized.images : images,
+        name: hasLegacyName ? localized.name : product.name,
+        subtitle: localized.subtitle,
+        description: localized.description,
+        story: localized.story,
+        ingredients: localized.ingredients,
+        weight: hasLegacyName || product.weight === undefined ? localized.weight : product.weight,
+        price: product.price === undefined ? localized.price : product.price,
+        stock:
+          hasPreviousMareaStock || hasPreviousJardinStock || hasPreviousNocheStock ? localized.stock : product.stock,
+        imageAlt: localized.imageAlt,
+      },
+    ]
   })
 
   if (!hasFlorSerena) {
@@ -390,16 +388,10 @@ export const localizeStoredProducts = (products: Product[]) => {
   const jardinVioletaIndex = localizedCatalog.findIndex((product) => product.id === JARDIN_VIOLETA_ID)
   const insertionIndex = jardinVioletaIndex === -1 ? localizedCatalog.length : jardinVioletaIndex + 1
 
-  return [
-    ...localizedCatalog.slice(0, insertionIndex),
-    nocheMineral,
-    ...localizedCatalog.slice(insertionIndex),
-  ]
+  return [...localizedCatalog.slice(0, insertionIndex), nocheMineral, ...localizedCatalog.slice(insertionIndex)]
 }
 
 export const restoreStoredCart = (items: CartItem[]) => {
   const productIds = new Set(getDemoProducts().map((product) => product.id))
-  return items.filter(
-    (item) => productIds.has(item.productId) && Number.isInteger(item.quantity) && item.quantity > 0,
-  )
+  return items.filter((item) => productIds.has(item.productId) && Number.isInteger(item.quantity) && item.quantity > 0)
 }
