@@ -1,7 +1,11 @@
 import { ArrowIcon, LeafIcon } from './Icons'
-import { publicAssetUrl } from '../utils/assets'
+import type { Product } from '../types'
 
-export const Hero = () => (
+interface HeroProps {
+  product: Product
+}
+
+export const Hero = ({ product }: HeroProps) => (
   <section className="hero" id="top" aria-labelledby="hero-title">
     <div className="hero__copy">
       <p className="eyebrow"><LeafIcon /> Jabón botánico, elaborado sin prisa</p>
@@ -24,12 +28,12 @@ export const Hero = () => (
       </dl>
     </div>
 
-    <div className="hero__visual" aria-label="Bodegón del jabón Hoja de olivo">
+    <div className="hero__visual" aria-label={`Selección diaria: ${product.name}`}>
       <div className="hero__shape hero__shape--clay" />
       <div className="hero__shape hero__shape--olive" />
-      <img src={publicAssetUrl('images/olive-leaf.svg')} alt="Composición vectorial cenital de jabones pastel con una barra de olivo en primer plano" />
-      <p className="hero__caption"><span>Lote 04</span> Hoja de olivo / romero / cedro</p>
-      <span className="hero__seal" aria-hidden="true">Corte manual<br />Seis semanas de curado</span>
+      <img key={product.id} src={product.image} alt={product.imageAlt} />
+      <p className="hero__caption"><span>Selección diaria</span> {product.name} / {product.subtitle}</p>
+      <span className="hero__seal" aria-hidden="true">Selección<br />diaria</span>
     </div>
   </section>
 )

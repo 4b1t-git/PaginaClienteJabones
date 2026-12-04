@@ -26,7 +26,10 @@ import { useNow } from './hooks/useNow'
 import { usePersistentState } from './hooks/usePersistentState'
 import type { CartItem, Product } from './types'
 import { isProductPurchasable } from './utils/catalog'
-import { formatDispatchDate, getNextWednesdayISO } from './utils/dates'
+import { formatDispatchDate, getDailySelection, getNextWednesdayISO } from './utils/dates'
+
+const DAILY_SELECTION_START = new Date(2026, 8, 23).getTime()
+const DAILY_SELECTION_FIRST_PRODUCT_ID = 'rosa-carmesi'
 
 export default function App() {
   const [products, setProducts] = usePersistentState<Product[]>(CATALOG_STORAGE_KEY, getDemoProducts, localizeStoredProducts)
@@ -45,6 +48,11 @@ export default function App() {
     return product ? [{ product, quantity: item.quantity }] : []
   })
   const cartCount = lines.reduce((total, line) => total + line.quantity, 0)
+  const firstDailyProductIndex = products.findIndex((product) => product.id === DAILY_SELECTION_FIRST_PRODUCT_ID)
+  const dailyRotation = firstDailyProductIndex > 0
+    ? [...products.slice(firstDailyProductIndex), ...products.slice(0, firstDailyProductIndex)]
+    : products
+  const dailyProduct = getDailySelection(dailyRotation, now, DAILY_SELECTION_START) ?? getDemoProducts()[0]
 
   const addToCart = (product: Product) => {
     if (!isProductPurchasable(product, now) || product.stock <= 0) return
@@ -104,7 +112,7 @@ export default function App() {
         onOpenInventory={() => setInventoryOpen(true)}
       />
       <main id="main-content">
-        <Hero />
+        <Hero product={dailyProduct} />
         <ValuesSection />
 
         <section className="catalog section-shell" id="shop" aria-labelledby="catalog-title">

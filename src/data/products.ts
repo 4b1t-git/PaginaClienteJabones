@@ -7,6 +7,10 @@ export const CART_STORAGE_KEY = 'field-and-form.cart.v1'
 const ROSA_CARMESI_ID = 'rosa-carmesi'
 const FLOR_SERENA_ID = 'flor-serena'
 const BRISA_BOTANICA_ID = 'brisa-botanica'
+const MAREA_AZUL_ID = 'marea-azul'
+const MAREA_AZUL_MINI_ID = 'marea-azul-mini'
+const JARDIN_VIOLETA_ID = 'jardin-violeta'
+const NOCHE_MINERAL_ID = 'noche-mineral'
 const LEGACY_ROSA_CARMESI_ID = 'olive-leaf'
 
 const futureDate = (days: number, hours = 0) =>
@@ -81,6 +85,98 @@ export const getDemoProducts = (): Product[] => [
     ],
     imageAlt: 'Vista frontal del jabón artesanal Brisa Botánica',
     accent: '#718568',
+  },
+  {
+    id: MAREA_AZUL_ID,
+    name: 'Marea Azul',
+    subtitle: 'Sebo de res · aceite de coco · manteca de karité',
+    description:
+      'Una barra hidratante y nutritiva, formulada para acompañar el cuidado diario de las pieles secas y dejar una sensación suave y confortable.',
+    story:
+      'El sebo de res, el aceite de coco y la manteca de karité se combinan en una fórmula cremosa, mientras el marmoleado azul y blanco hace que cada corte sea único.',
+    ingredients: 'Sebo de res (tallow), aceite de coco y manteca de karité.',
+    weight: null,
+    price: null,
+    stock: 3,
+    status: 'preview',
+    image: publicAssetUrl('images/marea-azul/marea-azul-front.png'),
+    images: [
+      publicAssetUrl('images/marea-azul/marea-azul-front.png'),
+      publicAssetUrl('images/marea-azul/marea-azul-side-one.png'),
+      publicAssetUrl('images/marea-azul/marea-azul-back.png'),
+      publicAssetUrl('images/marea-azul/marea-azul-side-two.png'),
+    ],
+    imageAlt: 'Vista frontal del jabón artesanal Marea Azul, marmoleado en azul y blanco',
+    accent: '#168ac0',
+  },
+  {
+    id: MAREA_AZUL_MINI_ID,
+    name: 'Marea Azul Mini',
+    subtitle: 'Sebo de res · aceite de coco · manteca de karité',
+    description:
+      'Una versión más pequeña, hidratante y nutritiva, pensada para pieles secas y para quienes prefieren una barra compacta.',
+    story:
+      'La misma fórmula de Marea Azul en un formato más pequeño, con un marmoleado azul y blanco que hace que cada corte sea único.',
+    ingredients: 'Sebo de res (tallow), aceite de coco y manteca de karité.',
+    weight: null,
+    price: null,
+    stock: 8,
+    status: 'preview',
+    image: publicAssetUrl('images/marea-azul-mini/marea-azul-mini-front.png'),
+    images: [
+      publicAssetUrl('images/marea-azul-mini/marea-azul-mini-front.png'),
+      publicAssetUrl('images/marea-azul-mini/marea-azul-mini-side-one.png'),
+      publicAssetUrl('images/marea-azul-mini/marea-azul-mini-back.png'),
+      publicAssetUrl('images/marea-azul-mini/marea-azul-mini-side-two.png'),
+    ],
+    imageAlt: 'Vista frontal del jabón artesanal Marea Azul Mini, marmoleado en azul y blanco',
+    accent: '#4b91ad',
+  },
+  {
+    id: JARDIN_VIOLETA_ID,
+    name: 'Jardín Violeta',
+    subtitle: 'Sebo de res · coco · oliva y canola',
+    description:
+      'Una barra cremosa, nutritiva y emoliente, formulada para limpiar con suavidad y dejar una sensación confortable en la piel.',
+    story:
+      'El sebo de res se combina con los aceites de coco, oliva y canola en una fórmula rica, coronada con detalles botánicos trabajados a mano.',
+    ingredients: 'Sebo de res (tallow), aceite de coco, aceite de oliva y aceite de canola.',
+    weight: null,
+    price: null,
+    stock: 7,
+    status: 'preview',
+    image: publicAssetUrl('images/jardin-violeta/jardin-violeta-front.png'),
+    images: [
+      publicAssetUrl('images/jardin-violeta/jardin-violeta-front.png'),
+      publicAssetUrl('images/jardin-violeta/jardin-violeta-side-one.png'),
+      publicAssetUrl('images/jardin-violeta/jardin-violeta-back.png'),
+      publicAssetUrl('images/jardin-violeta/jardin-violeta-side-two.png'),
+    ],
+    imageAlt: 'Vista frontal del jabón artesanal Jardín Violeta con relieve floral y marmoleado multicolor',
+    accent: '#7d67a5',
+  },
+  {
+    id: NOCHE_MINERAL_ID,
+    name: 'Noche Mineral',
+    subtitle: 'Sebo de res · oliva · canola · rosa mosqueta',
+    description:
+      'Una barra nutritiva e hidratante, formulada para acompañar el cuidado de las pieles secas y maduras y dejar una sensación suave y confortable.',
+    story:
+      'El sebo de res se combina con los aceites de oliva, canola y rosa mosqueta en una fórmula rica, mientras las vetas claras hacen que cada corte sea único.',
+    ingredients: 'Sebo de res (tallow), aceite de oliva, aceite de canola y aceite de rosa mosqueta.',
+    weight: null,
+    price: null,
+    stock: 12,
+    status: 'preview',
+    image: publicAssetUrl('images/noche-mineral/noche-mineral-front.png'),
+    images: [
+      publicAssetUrl('images/noche-mineral/noche-mineral-front.png'),
+      publicAssetUrl('images/noche-mineral/noche-mineral-side-one.png'),
+      publicAssetUrl('images/noche-mineral/noche-mineral-back.png'),
+      publicAssetUrl('images/noche-mineral/noche-mineral-side-two.png'),
+    ],
+    imageAlt: 'Vista frontal del jabón artesanal Noche Mineral, negro con vetas claras y acabado texturizado',
+    accent: '#34393d',
   },
   {
     id: 'clay-calendula',
@@ -183,6 +279,10 @@ export const localizeStoredProducts = (products: Product[]) => {
   const hasRosaCarmesi = products.some((product) => product.id === ROSA_CARMESI_ID)
   const hasFlorSerena = products.some((product) => product.id === FLOR_SERENA_ID)
   const hasBrisaBotanica = products.some((product) => product.id === BRISA_BOTANICA_ID)
+  const hasMareaAzul = products.some((product) => product.id === MAREA_AZUL_ID)
+  const hasMareaAzulMini = products.some((product) => product.id === MAREA_AZUL_MINI_ID)
+  const hasJardinVioleta = products.some((product) => product.id === JARDIN_VIOLETA_ID)
+  const hasNocheMineral = products.some((product) => product.id === NOCHE_MINERAL_ID)
 
   let localizedCatalog = products.flatMap((product) => {
     if (product.id === LEGACY_ROSA_CARMESI_ID) {
@@ -195,12 +295,21 @@ export const localizeStoredProducts = (products: Product[]) => {
     if (!localized) return [{ ...product, image, images }]
 
     const hasLegacyName = product.name === legacyProductNames[product.id]
-    const isRosaCarmesi = product.id === ROSA_CARMESI_ID
+    const hasPreviousMareaStock =
+      (product.id === MAREA_AZUL_ID || product.id === MAREA_AZUL_MINI_ID) && product.stock === 10
+    const hasPreviousJardinStock = product.id === JARDIN_VIOLETA_ID && product.stock === 0
+    const hasPreviousNocheStock = product.id === NOCHE_MINERAL_ID && product.stock === 0
+    const hasManagedPhotoGallery =
+      product.id === ROSA_CARMESI_ID ||
+      product.id === MAREA_AZUL_ID ||
+      product.id === MAREA_AZUL_MINI_ID ||
+      product.id === JARDIN_VIOLETA_ID ||
+      product.id === NOCHE_MINERAL_ID
 
     return [{
       ...product,
-      image: isRosaCarmesi ? localized.image : image,
-      images: isRosaCarmesi ? localized.images : images,
+      image: hasManagedPhotoGallery ? localized.image : image,
+      images: hasManagedPhotoGallery ? localized.images : images,
       name: hasLegacyName ? localized.name : product.name,
       subtitle: localized.subtitle,
       description: localized.description,
@@ -208,6 +317,9 @@ export const localizeStoredProducts = (products: Product[]) => {
       ingredients: localized.ingredients,
       weight: hasLegacyName || product.weight === undefined ? localized.weight : product.weight,
       price: product.price === undefined ? localized.price : product.price,
+      stock: hasPreviousMareaStock || hasPreviousJardinStock || hasPreviousNocheStock
+        ? localized.stock
+        : product.stock,
       imageAlt: localized.imageAlt,
     }]
   })
@@ -224,15 +336,63 @@ export const localizeStoredProducts = (products: Product[]) => {
     ]
   }
 
-  if (hasBrisaBotanica) return localizedCatalog
+  if (!hasBrisaBotanica) {
+    const brisaBotanica = localizedProducts.get(BRISA_BOTANICA_ID)!
+    const florSerenaIndex = localizedCatalog.findIndex((product) => product.id === FLOR_SERENA_ID)
+    const insertionIndex = florSerenaIndex === -1 ? localizedCatalog.length : florSerenaIndex + 1
 
-  const brisaBotanica = localizedProducts.get(BRISA_BOTANICA_ID)!
-  const florSerenaIndex = localizedCatalog.findIndex((product) => product.id === FLOR_SERENA_ID)
-  const insertionIndex = florSerenaIndex === -1 ? localizedCatalog.length : florSerenaIndex + 1
+    localizedCatalog = [
+      ...localizedCatalog.slice(0, insertionIndex),
+      brisaBotanica,
+      ...localizedCatalog.slice(insertionIndex),
+    ]
+  }
+
+  if (!hasMareaAzul) {
+    const mareaAzul = localizedProducts.get(MAREA_AZUL_ID)!
+    const brisaBotanicaIndex = localizedCatalog.findIndex((product) => product.id === BRISA_BOTANICA_ID)
+    const insertionIndex = brisaBotanicaIndex === -1 ? localizedCatalog.length : brisaBotanicaIndex + 1
+
+    localizedCatalog = [
+      ...localizedCatalog.slice(0, insertionIndex),
+      mareaAzul,
+      ...localizedCatalog.slice(insertionIndex),
+    ]
+  }
+
+  if (!hasMareaAzulMini) {
+    const mareaAzulMini = localizedProducts.get(MAREA_AZUL_MINI_ID)!
+    const mareaAzulIndex = localizedCatalog.findIndex((product) => product.id === MAREA_AZUL_ID)
+    const insertionIndex = mareaAzulIndex === -1 ? localizedCatalog.length : mareaAzulIndex + 1
+
+    localizedCatalog = [
+      ...localizedCatalog.slice(0, insertionIndex),
+      mareaAzulMini,
+      ...localizedCatalog.slice(insertionIndex),
+    ]
+  }
+
+  if (!hasJardinVioleta) {
+    const jardinVioleta = localizedProducts.get(JARDIN_VIOLETA_ID)!
+    const mareaAzulMiniIndex = localizedCatalog.findIndex((product) => product.id === MAREA_AZUL_MINI_ID)
+    const insertionIndex = mareaAzulMiniIndex === -1 ? localizedCatalog.length : mareaAzulMiniIndex + 1
+
+    localizedCatalog = [
+      ...localizedCatalog.slice(0, insertionIndex),
+      jardinVioleta,
+      ...localizedCatalog.slice(insertionIndex),
+    ]
+  }
+
+  if (hasNocheMineral) return localizedCatalog
+
+  const nocheMineral = localizedProducts.get(NOCHE_MINERAL_ID)!
+  const jardinVioletaIndex = localizedCatalog.findIndex((product) => product.id === JARDIN_VIOLETA_ID)
+  const insertionIndex = jardinVioletaIndex === -1 ? localizedCatalog.length : jardinVioletaIndex + 1
 
   return [
     ...localizedCatalog.slice(0, insertionIndex),
-    brisaBotanica,
+    nocheMineral,
     ...localizedCatalog.slice(insertionIndex),
   ]
 }
