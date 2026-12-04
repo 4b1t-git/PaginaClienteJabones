@@ -4,7 +4,7 @@ Prototipo frontend de una tienda para un emprendimiento de jabones botánicos el
 
 ## Instalación
 
-Requiere Node.js 20.19+ o 22.12+.
+Requiere Node.js 22.13+ (o 24+).
 
 ```bash
 npm install
@@ -16,11 +16,17 @@ Abre la dirección local que muestra Vite en la terminal.
 ## Comandos
 
 ```bash
-npm run dev        # Inicia el servidor de desarrollo
-npm run typecheck  # Ejecuta el compilador de TypeScript
-npm run build      # Valida los tipos y crea la compilación de producción
-npm run preview    # Sirve localmente la compilación de producción
+npm run dev           # Inicia el servidor de desarrollo
+npm run typecheck     # Ejecuta el compilador de TypeScript
+npm run lint          # Revisa el código con ESLint
+npm test              # Ejecuta los tests con Vitest
+npm run format        # Formatea el código con Prettier
+npm run format:check  # Verifica el formato sin modificar archivos
+npm run build         # Valida los tipos y crea la compilación de producción
+npm run preview       # Sirve localmente la compilación de producción
 ```
+
+Cada pull request ejecuta formato, lint, typecheck, tests y build en GitHub Actions (`.github/workflows/ci.yml`). El despliegue a GitHub Pages también ejecuta lint y tests antes de publicar.
 
 ## Funcionamiento del prototipo
 
