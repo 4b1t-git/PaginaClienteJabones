@@ -68,7 +68,7 @@ export const FeaturedStory = ({ product, now, onView }: FeaturedStoryProps) => {
         {status === 'coming-soon' && (
           <div className="featured-story__release">
             <span>Próximo corte disponible el {formatAvailability(product.availableAt)}</span>
-            <Countdown availableAt={product.availableAt} now={now} />
+            <Countdown availableAt={product.availableAt} />
           </div>
         )}
         <button className="text-link" type="button" onClick={() => onView(product)}>

@@ -107,7 +107,7 @@ export const QuickViewModal = ({ product, now, onClose, onAdd }: QuickViewModalP
           {effectiveStatus === 'coming-soon' && (
             <div className="quick-view__release">
               <p>Disponible el {formatAvailability(product.availableAt)}</p>
-              <Countdown availableAt={product.availableAt} now={now} />
+              <Countdown availableAt={product.availableAt} />
             </div>
           )}
           <button

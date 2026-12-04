@@ -108,7 +108,7 @@ export const ProductCard = ({ product, now, added, onQuickView, onAdd }: Product
         {effectiveStatus === 'coming-soon' && (
           <div className="product-card__countdown">
             <p>Disponible el {formatAvailability(product.availableAt)}</p>
-            <Countdown availableAt={product.availableAt} now={now} compact />
+            <Countdown availableAt={product.availableAt} compact />
           </div>
         )}
         <button

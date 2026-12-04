@@ -23,7 +23,7 @@ import {
   LEGACY_CATALOG_STORAGE_KEY,
   restoreStoredCart,
 } from './data/products'
-import { useNow } from './hooks/useNow'
+import { useBoundaryNow } from './hooks/useBoundaryNow'
 import { usePersistentState } from './hooks/usePersistentState'
 import type { CartItem, Product } from './types'
 import { addProductToCart } from './utils/cart'
@@ -52,7 +52,7 @@ export default function App() {
   const [quickView, setQuickView] = useState<Product | null>(null)
   const [addedProductId, setAddedProductId] = useState<string | null>(null)
   const [notice, setNotice] = useState('')
-  const now = useNow()
+  const now = useBoundaryNow(products.map((product) => product.availableAt))
   const addedHighlightTimer = useRef<number | undefined>(undefined)
 
   useEffect(() => () => window.clearTimeout(addedHighlightTimer.current), [])
