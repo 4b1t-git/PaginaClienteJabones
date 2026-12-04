@@ -9,6 +9,7 @@ import {
 } from '../utils/catalog'
 import { ArrowIcon, PlusIcon } from './Icons'
 import { Countdown } from './Countdown'
+import { getImageSrcSet } from '../utils/assets'
 
 interface ProductCardProps {
   product: Product
@@ -83,6 +84,10 @@ export const ProductCard = ({ product, now, added, onQuickView, onAdd }: Product
             <img
               className={index === activeImageIndex ? 'is-active' : ''}
               src={image}
+              srcSet={getImageSrcSet(image)}
+              sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 33vw"
+              loading="lazy"
+              decoding="async"
               alt={index === 0 ? product.imageAlt : ''}
               aria-hidden={index === 0 ? undefined : true}
               onLoad={() => {

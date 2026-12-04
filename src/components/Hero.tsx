@@ -1,5 +1,6 @@
 import { ArrowIcon, LeafIcon } from './Icons'
 import type { Product } from '../types'
+import { getImageSrcSet } from '../utils/assets'
 
 interface HeroProps {
   product: Product
@@ -46,7 +47,14 @@ export const Hero = ({ product }: HeroProps) => (
     <div className="hero__visual" aria-label={`Selección diaria: ${product.name}`}>
       <div className="hero__shape hero__shape--clay" />
       <div className="hero__shape hero__shape--olive" />
-      <img key={product.id} src={product.image} alt={product.imageAlt} />
+      <img
+        key={product.id}
+        src={product.image}
+        srcSet={getImageSrcSet(product.image)}
+        sizes="(max-width: 900px) 90vw, 650px"
+        fetchPriority="high"
+        alt={product.imageAlt}
+      />
       <p className="hero__caption">
         <span>Selección diaria</span> {product.name} / {product.subtitle}
       </p>

@@ -10,6 +10,7 @@ import {
   statusLabel,
 } from '../utils/catalog'
 import { BagIcon, CloseIcon, MinusIcon, PlusIcon, TruckIcon } from './Icons'
+import { getImageSrcSet } from '../utils/assets'
 
 interface CartDrawerProps {
   open: boolean
@@ -85,7 +86,7 @@ export const CartDrawer = ({
                 const unavailable = !isProductPurchasable(product, now) || quantity > product.stock
                 return (
                   <article className="cart-line" key={product.id}>
-                    <img src={product.image} alt="" />
+                    <img src={product.image} srcSet={getImageSrcSet(product.image)} sizes="112px" alt="" />
                     <div className="cart-line__content">
                       <div className="cart-line__heading">
                         <div>

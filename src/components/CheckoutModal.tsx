@@ -3,6 +3,7 @@ import { useOverlayFocus } from '../hooks/useOverlayFocus'
 import type { CartLine } from '../types'
 import { formatMoney, formatPrice, hasProductPrice } from '../utils/catalog'
 import { CheckIcon, CloseIcon, TruckIcon } from './Icons'
+import { getImageSrcSet } from '../utils/assets'
 
 interface CheckoutModalProps {
   open: boolean
@@ -158,7 +159,7 @@ export const CheckoutModal = ({ open, lines, dispatchDate, onClose, onOrderCompl
                 <div className="order-summary__lines">
                   {lines.map(({ product, quantity }) => (
                     <div className="summary-line" key={product.id}>
-                      <img src={product.image} alt="" />
+                      <img src={product.image} srcSet={getImageSrcSet(product.image)} sizes="58px" alt="" />
                       <p>
                         <strong>{product.name}</strong>
                         <span>Cantidad: {quantity}</span>

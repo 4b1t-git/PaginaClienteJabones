@@ -43,7 +43,7 @@ Cada pull request ejecuta formato, lint, typecheck, tests y build en GitHub Acti
 - Catálogo de demostración: `src/data/products.ts`
 - Reglas de estado de los productos: `src/utils/catalog.ts`
 - Cálculo del próximo miércoles: `src/utils/dates.ts`
-- Ilustraciones SVG locales: `public/images/`
+- Fotos WebP e ilustraciones SVG locales: `public/images/`
 - Sistema visual y comportamiento adaptable: `src/styles.css`
 
 Claves de almacenamiento local:
@@ -54,6 +54,28 @@ Claves de almacenamiento local:
 La versión anterior guardaba el catálogo completo en `field-and-form.catalog.v1`; esa clave se elimina al cargar la página.
 
 Elimina estas claves desde las herramientas de desarrollo del navegador para borrar todos los datos guardados del prototipo.
+
+## Fotos de productos
+
+Cada foto se publica en WebP con tres anchos, que el navegador elige según el tamaño de pantalla (`srcset`):
+
+- `nombre.webp`: 1024 px
+- `nombre-640.webp`: 640 px
+- `nombre-320.webp`: 320 px
+
+Para agregar las fotos de un jabón nuevo a partir de los originales (PNG o JPG), con [`cwebp`](https://developers.google.com/speed/webp/docs/cwebp) instalado:
+
+```bash
+for f in public/images/nuevo-jabon/*.png; do
+  b="${f%.png}"
+  cwebp -q 80 -resize 1024 0 "$f" -o "$b.webp"
+  cwebp -q 78 -resize 640 0 "$f" -o "$b-640.webp"
+  cwebp -q 75 -resize 320 0 "$f" -o "$b-320.webp"
+  rm "$f"
+done
+```
+
+Luego referencia `images/nuevo-jabon/nuevo-jabon-front.webp` en `src/data/products.ts`. No subas los PNG originales: pesan alrededor de 2 MB cada uno.
 
 ## Requisitos pendientes para producción
 

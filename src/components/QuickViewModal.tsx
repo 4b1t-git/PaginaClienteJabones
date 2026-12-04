@@ -10,6 +10,7 @@ import {
 } from '../utils/catalog'
 import { CloseIcon, PlusIcon } from './Icons'
 import { Countdown } from './Countdown'
+import { getImageSrcSet } from '../utils/assets'
 
 interface QuickViewModalProps {
   product: Product | null
@@ -64,6 +65,8 @@ export const QuickViewModal = ({ product, now, onClose, onAdd }: QuickViewModalP
           <div className="quick-view__image">
             <img
               src={galleryImages[activeImageIndex] ?? product.image}
+              srcSet={getImageSrcSet(galleryImages[activeImageIndex] ?? product.image)}
+              sizes="(max-width: 640px) 100vw, 540px"
               alt={hasGallery ? `${product.name}: ${selectedViewLabel}` : product.imageAlt}
             />
           </div>
@@ -81,7 +84,7 @@ export const QuickViewModal = ({ product, now, onClose, onAdd }: QuickViewModalP
                     aria-pressed={index === activeImageIndex}
                     key={image}
                   >
-                    <img src={image} alt="" />
+                    <img src={image} srcSet={getImageSrcSet(image)} sizes="96px" alt="" />
                   </button>
                 )
               })}

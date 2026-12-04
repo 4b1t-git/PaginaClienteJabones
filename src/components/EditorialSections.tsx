@@ -3,6 +3,7 @@ import { formatAvailability, formatPrice, getEffectiveStatus, statusLabel } from
 import { ArrowIcon, LeafIcon, TruckIcon } from './Icons'
 import { Countdown } from './Countdown'
 import { Reveal } from './Reveal'
+import { getImageSrcSet } from '../utils/assets'
 
 export const ValuesSection = () => (
   <section className="values section-shell" id="ingredients" aria-labelledby="values-title">
@@ -46,7 +47,14 @@ export const FeaturedStory = ({ product, now, onView }: FeaturedStoryProps) => {
     <section className="featured-story section-shell" aria-labelledby="featured-title">
       <Reveal className="featured-story__visual">
         <div className="featured-story__halo" />
-        <img src={product.image} alt={product.imageAlt} />
+        <img
+          src={product.image}
+          srcSet={getImageSrcSet(product.image)}
+          sizes="(max-width: 900px) 90vw, 50vw"
+          loading="lazy"
+          decoding="async"
+          alt={product.imageAlt}
+        />
         <p>
           Raíz dorada
           <br />

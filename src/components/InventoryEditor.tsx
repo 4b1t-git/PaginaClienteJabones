@@ -4,6 +4,7 @@ import type { Product, ProductStatus } from '../types'
 import type { ProductOverrides } from '../utils/catalogOverrides'
 import { getEffectiveStatus, statusLabel } from '../utils/catalog'
 import { CloseIcon, SlidersIcon } from './Icons'
+import { getImageSrcSet } from '../utils/assets'
 
 interface InventoryEditorProps {
   open: boolean
@@ -61,7 +62,7 @@ export const InventoryEditor = ({ open, products, now, onClose, onUpdate, onRese
             return (
               <fieldset className="editor-card" key={product.id}>
                 <legend>
-                  <img src={product.image} alt="" />
+                  <img src={product.image} srcSet={getImageSrcSet(product.image)} sizes="45px" loading="lazy" alt="" />
                   <span>
                     {product.name}
                     <small>Estado actual en la tienda: {statusLabel[effectiveStatus]}</small>
