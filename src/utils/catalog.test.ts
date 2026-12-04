@@ -1,25 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import type { Product } from '../types'
+import { makeProduct } from '../test/productFixture'
 import { formatPrice, getCountdown, getEffectiveStatus, hasProductPrice, isProductPurchasable } from './catalog'
 
 const NOW = Date.UTC(2026, 11, 4, 12)
 
-const product = (overrides: Partial<Product> = {}): Product => ({
-  id: 'test-soap',
-  name: 'Test soap',
-  subtitle: '',
-  description: '',
-  story: '',
-  ingredients: '',
-  weight: '110 g',
-  price: 15,
-  stock: 3,
-  status: 'available',
-  image: '/images/test.webp',
-  imageAlt: '',
-  accent: '#000000',
-  ...overrides,
-})
+const product = makeProduct
 
 describe('getEffectiveStatus', () => {
   it('keeps an available product with stock available', () => {

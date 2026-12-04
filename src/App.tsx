@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { CartDrawer } from './components/CartDrawer'
 import { CheckoutModal } from './components/CheckoutModal'
 import {
@@ -25,7 +25,7 @@ import {
 import { useNow } from './hooks/useNow'
 import { usePersistentState } from './hooks/usePersistentState'
 import type { CartItem, Product } from './types'
-import { isProductPurchasable } from './utils/catalog'
+import { addProductToCart } from './utils/cart'
 import { formatDispatchDate, getDailySelection, getNextWednesdayISO } from './utils/dates'
 
 const DAILY_SELECTION_START = new Date(2026, 8, 23).getTime()
@@ -45,6 +45,9 @@ export default function App() {
   const [addedProductId, setAddedProductId] = useState<string | null>(null)
   const [notice, setNotice] = useState('')
   const now = useNow()
+  const addedHighlightTimer = useRef<number | undefined>(undefined)
+
+  useEffect(() => () => window.clearTimeout(addedHighlightTimer.current), [])
 
   const dispatchDate = formatDispatchDate(getNextWednesdayISO())
   const lines = cart.flatMap((item) => {
@@ -60,29 +63,19 @@ export default function App() {
   const dailyProduct = getDailySelection(dailyRotation, now, DAILY_SELECTION_START) ?? getDemoProducts()[0]
 
   const addToCart = (product: Product) => {
-    if (!isProductPurchasable(product, now) || product.stock <= 0) return
+    const { outcome, cart: nextCart } = addProductToCart(cart, product, now)
+    if (outcome === 'unavailable') return
 
-    let added = false
-    setCart((current) => {
-      const existing = current.find((item) => item.productId === product.id)
-      if (existing) {
-        if (existing.quantity >= product.stock) return current
-        added = true
-        return current.map((item) => (item.productId === product.id ? { ...item, quantity: item.quantity + 1 } : item))
-      }
-      added = true
-      return [...current, { productId: product.id, quantity: 1 }]
-    })
+    if (outcome === 'stock-limit') {
+      setNotice(`Ya agregaste al carrito todas las barras disponibles de ${product.name}.`)
+      return
+    }
 
-    window.setTimeout(() => {
-      if (added) {
-        setAddedProductId(product.id)
-        setNotice(`${product.name} se agregó al carrito.`)
-        window.setTimeout(() => setAddedProductId(null), 1300)
-      } else {
-        setNotice(`Ya agregaste al carrito todas las barras disponibles de ${product.name}.`)
-      }
-    }, 0)
+    setCart(nextCart)
+    setAddedProductId(product.id)
+    setNotice(`${product.name} se agregó al carrito.`)
+    window.clearTimeout(addedHighlightTimer.current)
+    addedHighlightTimer.current = window.setTimeout(() => setAddedProductId(null), 1300)
   }
 
   const updateQuantity = (productId: string, quantity: number) => {

@@ -15,14 +15,14 @@ Branch: `que-podriamos-mejorar-en-16fee6b6`. Delivery strategy: `ask-on-risk`. T
 
 ## Tasks
 
-| ID  | Specs | Route  | Status  | Commit |
-| --- | ----- | ------ | ------- | ------ |
-| T1  | S4    | inline | pending |        |
-| T2  | S6    | inline | pending |        |
-| T3  | S2    | inline | pending |        |
-| T4  | S3    | inline | pending |        |
-| T5  | S1    | inline | pending |        |
-| T6  | S5    | inline | pending |        |
+| ID  | Specs | Route  | Status  | Commit                    |
+| --- | ----- | ------ | ------- | ------------------------- |
+| T1  | S4    | inline | done    | c08f406, 10f6b44, 8d938c6 |
+| T2  | S6    | inline | done    | (see L5)                  |
+| T3  | S2    | inline | pending |                           |
+| T4  | S3    | inline | pending |                           |
+| T5  | S1    | inline | pending |                           |
+| T6  | S5    | inline | pending |                           |
 
 Route evidence: the units share `App.tsx` and `products.ts`, so they are not disjoint and no writer trigger holds. Everything runs inline in sequence.
 
@@ -30,3 +30,6 @@ Route evidence: the units share `App.tsx` and `products.ts`, so they are not dis
 
 - L1 (2026-12-04, user): "que podriamos mejorar en la pagina en temas de buenas practicaS?" → audit delivered; follow-up request: "haz todos".
 - L2 (2026-12-04): CSS review showed image containers use `aspect-ratio`, absolute positioning or fixed sizes, so the CLS claim from the audit was wrong; width/height attributes were dropped from S1.
+- L3 (2026-12-04): T1 done. ESLint found 3 real react-hooks errors (setState in effects in QuickViewModal and CheckoutModal, ref write during render in useOverlayFocus), fixed in c08f406. Vitest 5, ESLint 10, Prettier 3 added; `npm audit fix` patched the Vite 8 dev-server advisories (vite 8.4.1). Checks: lint OK, tsc OK, 15 tests passed, build OK. Node requirement raised to 22.13+ (Vitest/ESLint engines).
+- L4 (2026-12-04): review assess on 3e32d12..8d938c6 returned high_risk (new CI workflow). Preflight STATUS is blocked on an untracked-file declaration for the pre-existing `.atl/` folder; review deferred to the end of the branch.
+- L5 (2026-12-04): T2 done. `addProductToCart` (src/utils/cart.ts) is a pure function with outcomes added/stock-limit/unavailable; RED observed (module missing), GREEN 20 tests. App no longer uses setTimeout(0); the highlight timer is reset on repeated adds and cleared on unmount.

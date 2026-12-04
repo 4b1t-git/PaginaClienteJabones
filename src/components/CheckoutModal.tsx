@@ -55,31 +55,55 @@ export const CheckoutModal = ({ open, lines, dispatchDate, onClose, onOrderCompl
   return (
     <div className="overlay overlay--center" onMouseDown={(event) => event.target === event.currentTarget && close()}>
       <div className="checkout" role="dialog" aria-modal="true" aria-labelledby={titleId} ref={panelRef} tabIndex={-1}>
-        <button className="icon-button overlay__close" type="button" onClick={close} aria-label="Cerrar proceso de compra">
+        <button
+          className="icon-button overlay__close"
+          type="button"
+          onClick={close}
+          aria-label="Cerrar proceso de compra"
+        >
           <CloseIcon />
         </button>
         {confirmation ? (
           <div className="confirmation">
-            <span className="confirmation__mark"><CheckIcon /></span>
+            <span className="confirmation__mark">
+              <CheckIcon />
+            </span>
             <p className="eyebrow">Pedido de demostración confirmado</p>
-            <h2 id={titleId} ref={confirmationTitleRef} tabIndex={-1}>Tu ritual está en la lista.</h2>
+            <h2 id={titleId} ref={confirmationTitleRef} tabIndex={-1}>
+              Tu ritual está en la lista.
+            </h2>
             <p>
               Este prototipo registró correctamente un pedido de demostración con {confirmation.itemCount}{' '}
-              {confirmation.itemCount === 1 ? 'artículo' : 'artículos'}. No se realizó ningún cobro ni se enviará ningún paquete.
+              {confirmation.itemCount === 1 ? 'artículo' : 'artículos'}. No se realizó ningún cobro ni se enviará ningún
+              paquete.
             </p>
             <dl className="confirmation__details">
-              <div><dt>Referencia</dt><dd>{confirmation.reference}</dd></div>
-              <div><dt>Subtotal de demostración</dt><dd>{formatMoney(confirmation.subtotal)}</dd></div>
-              <div><dt>Fecha de envío ilustrativa</dt><dd>{dispatchDate}</dd></div>
+              <div>
+                <dt>Referencia</dt>
+                <dd>{confirmation.reference}</dd>
+              </div>
+              <div>
+                <dt>Subtotal de demostración</dt>
+                <dd>{formatMoney(confirmation.subtotal)}</dd>
+              </div>
+              <div>
+                <dt>Fecha de envío ilustrativa</dt>
+                <dd>{dispatchDate}</dd>
+              </div>
             </dl>
-            <button className="button button--dark" type="button" onClick={close}>Volver a la tienda</button>
+            <button className="button button--dark" type="button" onClick={close}>
+              Volver a la tienda
+            </button>
           </div>
         ) : (
           <>
             <div className="checkout__intro">
               <p className="eyebrow">Finalizar compra de demostración</p>
               <h2 id={titleId}>Completa un pedido de demostración</h2>
-              <p>No se solicitan ni procesan datos de pago. El envío del formulario solo demuestra el flujo de confirmación.</p>
+              <p>
+                No se solicitan ni procesan datos de pago. El envío del formulario solo demuestra el flujo de
+                confirmación.
+              </p>
             </div>
             <div className="checkout__layout">
               <form className="checkout-form" onSubmit={submitOrder}>
@@ -101,8 +125,14 @@ export const CheckoutModal = ({ open, lines, dispatchDate, onClose, onOrderCompl
                     <input name="address" autoComplete="street-address" required />
                   </label>
                   <div className="form-grid">
-                    <label className="field"><span>Ciudad</span><input name="city" autoComplete="address-level2" required /></label>
-                    <label className="field"><span>Código postal</span><input name="postal" autoComplete="postal-code" required /></label>
+                    <label className="field">
+                      <span>Ciudad</span>
+                      <input name="city" autoComplete="address-level2" required />
+                    </label>
+                    <label className="field">
+                      <span>Código postal</span>
+                      <input name="postal" autoComplete="postal-code" required />
+                    </label>
                   </div>
                   <label className="field">
                     <span>País</span>
@@ -118,7 +148,9 @@ export const CheckoutModal = ({ open, lines, dispatchDate, onClose, onOrderCompl
                   <input type="checkbox" required />
                   <span>Entiendo que este es un prototipo y que no se creará ningún pedido ni pago real.</span>
                 </label>
-                <button className="button button--clay button--full" type="submit" disabled={hasPendingPrice}>Finalizar compra de demostración</button>
+                <button className="button button--clay button--full" type="submit" disabled={hasPendingPrice}>
+                  Finalizar compra de demostración
+                </button>
               </form>
 
               <aside className="order-summary" aria-label="Resumen del pedido">
@@ -127,20 +159,28 @@ export const CheckoutModal = ({ open, lines, dispatchDate, onClose, onOrderCompl
                   {lines.map(({ product, quantity }) => (
                     <div className="summary-line" key={product.id}>
                       <img src={product.image} alt="" />
-                      <p><strong>{product.name}</strong><span>Cantidad: {quantity}</span></p>
+                      <p>
+                        <strong>{product.name}</strong>
+                        <span>Cantidad: {quantity}</span>
+                      </p>
                       <span>{formatPrice(product.price, quantity)}</span>
                     </div>
                   ))}
                 </div>
                 <div className="dispatch-note">
                   <TruckIcon />
-                  <p><strong>Envío del miércoles</strong><span>{dispatchDate}</span></p>
+                  <p>
+                    <strong>Envío del miércoles</strong>
+                    <span>{dispatchDate}</span>
+                  </p>
                 </div>
                 <div className="subtotal">
                   <span>Subtotal de demostración</span>
                   <strong>{hasPendingPrice ? 'Por calcular' : formatMoney(subtotal)}</strong>
                 </div>
-                <p className="order-summary__note">Las tarifas de envío, los impuestos y la fecha de entrega no se estiman intencionalmente.</p>
+                <p className="order-summary__note">
+                  Las tarifas de envío, los impuestos y la fecha de entrega no se estiman intencionalmente.
+                </p>
               </aside>
             </div>
           </>
