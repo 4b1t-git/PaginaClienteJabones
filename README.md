@@ -59,7 +59,7 @@ Elimina estas claves desde las herramientas de desarrollo del navegador para bor
 
 Cada foto se publica en WebP con tres anchos, que el navegador elige según el tamaño de pantalla (`srcset`):
 
-- `nombre.webp`: 1024 px
+- `nombre.webp`: ancho original (alrededor de 1100 px), calidad 90
 - `nombre-640.webp`: 640 px
 - `nombre-320.webp`: 320 px
 
@@ -68,9 +68,9 @@ Para agregar las fotos de un jabón nuevo a partir de los originales (PNG o JPG)
 ```bash
 for f in public/images/nuevo-jabon/*.png; do
   b="${f%.png}"
-  cwebp -q 80 -resize 1024 0 "$f" -o "$b.webp"
-  cwebp -q 78 -resize 640 0 "$f" -o "$b-640.webp"
-  cwebp -q 75 -resize 320 0 "$f" -o "$b-320.webp"
+  cwebp -m 6 -sharp_yuv -q 90 "$f" -o "$b.webp"
+  cwebp -m 6 -sharp_yuv -q 86 -resize 640 0 "$f" -o "$b-640.webp"
+  cwebp -m 6 -sharp_yuv -q 82 -resize 320 0 "$f" -o "$b-320.webp"
   rm "$f"
 done
 ```
