@@ -595,6 +595,52 @@ h3 {
   }
 }
 
+/* Product photos are full-bleed inside the arch instead of floating like the illustrations. */
+.hero__visual--photo .hero__shape {
+  display: none;
+}
+
+.hero__visual--photo img {
+  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.02);
+  filter: none;
+  animation: hero-photo-drift 16s ease-in-out infinite alternate;
+}
+
+.hero__visual--photo .hero__caption {
+  right: 24px;
+  bottom: 24px;
+  left: 24px;
+  max-width: none;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: rgba(250, 247, 239, 0.82);
+  backdrop-filter: blur(10px);
+}
+
+/* The dome clips the corners, so the seal sits at the top center where the arch is widest. */
+.hero__visual--photo .hero__seal {
+  right: 0;
+  left: 0;
+  margin-inline: auto;
+  background: rgba(250, 247, 239, 0.82);
+  backdrop-filter: blur(6px);
+}
+
+@keyframes hero-photo-drift {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.07);
+  }
+}
+
 .values {
   padding: 128px 0 150px;
 }
