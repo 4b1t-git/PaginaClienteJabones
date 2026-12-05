@@ -596,6 +596,14 @@ h3 {
 }
 
 /* Product photos are full-bleed inside the arch instead of floating like the illustrations. */
+/* The arch takes the photos' 4:5 ratio so the whole photo shows, uncropped and unscaled. */
+.hero__visual.hero__visual--photo {
+  width: min(100%, 540px);
+  min-height: 0;
+  justify-self: center;
+  aspect-ratio: 4 / 5;
+}
+
 .hero__visual--photo .hero__shape {
   display: none;
 }
