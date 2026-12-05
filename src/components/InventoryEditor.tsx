@@ -1,15 +1,17 @@
 import { useId } from 'react'
 import { useOverlayFocus } from '../hooks/useOverlayFocus'
 import type { Product, ProductStatus } from '../types'
+import type { ProductOverrides } from '../utils/catalogOverrides'
 import { getEffectiveStatus, statusLabel } from '../utils/catalog'
 import { CloseIcon, SlidersIcon } from './Icons'
+import { getImageSrcSet } from '../utils/assets'
 
 interface InventoryEditorProps {
   open: boolean
   products: Product[]
   now: number
   onClose: () => void
-  onUpdate: (productId: string, patch: Partial<Product>) => void
+  onUpdate: (productId: string, patch: ProductOverrides) => void
   onReset: () => void
 }
 
@@ -21,14 +23,7 @@ const toLocalDateTime = (value?: string) => {
   return local.toISOString().slice(0, 16)
 }
 
-export const InventoryEditor = ({
-  open,
-  products,
-  now,
-  onClose,
-  onUpdate,
-  onReset,
-}: InventoryEditorProps) => {
+export const InventoryEditor = ({ open, products, now, onClose, onUpdate, onReset }: InventoryEditorProps) => {
   const titleId = useId()
   const panelRef = useOverlayFocus(open, onClose)
 
@@ -36,10 +31,19 @@ export const InventoryEditor = ({
 
   return (
     <div className="overlay" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
-      <div className="drawer drawer--editor" role="dialog" aria-modal="true" aria-labelledby={titleId} ref={panelRef} tabIndex={-1}>
+      <div
+        className="drawer drawer--editor"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        ref={panelRef}
+        tabIndex={-1}
+      >
         <div className="drawer__header">
           <div>
-            <p className="eyebrow"><SlidersIcon /> Prototipo en el navegador</p>
+            <p className="eyebrow">
+              <SlidersIcon /> Prototipo en el navegador
+            </p>
             <h2 id={titleId}>Editor de inventario</h2>
           </div>
           <button className="icon-button" type="button" onClick={onClose} aria-label="Cerrar editor de inventario">
@@ -48,7 +52,9 @@ export const InventoryEditor = ({
         </div>
         <div className="editor-note">
           <strong>Controles de demostración</strong>
-          <p>Los cambios se guardan automáticamente en este dispositivo. Esta no es un área administrativa autenticada.</p>
+          <p>
+            Los cambios se guardan automáticamente en este dispositivo. Esta no es un área administrativa autenticada.
+          </p>
         </div>
         <div className="editor-products">
           {products.map((product) => {
@@ -56,13 +62,19 @@ export const InventoryEditor = ({
             return (
               <fieldset className="editor-card" key={product.id}>
                 <legend>
-                  <img src={product.image} alt="" />
-                  <span>{product.name}<small>Estado actual en la tienda: {statusLabel[effectiveStatus]}</small></span>
+                  <img src={product.image} srcSet={getImageSrcSet(product.image)} sizes="45px" loading="lazy" alt="" />
+                  <span>
+                    {product.name}
+                    <small>Estado actual en la tienda: {statusLabel[effectiveStatus]}</small>
+                  </span>
                 </legend>
                 <div className="form-grid form-grid--editor">
                   <label className="field field--wide">
                     <span>Nombre del producto</span>
-                    <input value={product.name} onChange={(event) => onUpdate(product.id, { name: event.target.value })} />
+                    <input
+                      value={product.name}
+                      onChange={(event) => onUpdate(product.id, { name: event.target.value })}
+                    />
                   </label>
                   <label className="field">
                     <span>Precio (USD)</span>
@@ -71,9 +83,11 @@ export const InventoryEditor = ({
                       min="0"
                       step="0.01"
                       value={product.price ?? ''}
-                      onChange={(event) => onUpdate(product.id, {
-                        price: event.target.value === '' ? null : Math.max(0, Number(event.target.value)),
-                      })}
+                      onChange={(event) =>
+                        onUpdate(product.id, {
+                          price: event.target.value === '' ? null : Math.max(0, Number(event.target.value)),
+                        })
+                      }
                     />
                   </label>
                   <label className="field">
@@ -91,7 +105,9 @@ export const InventoryEditor = ({
                       min="0"
                       step="1"
                       value={product.stock}
-                      onChange={(event) => onUpdate(product.id, { stock: Math.max(0, Math.floor(Number(event.target.value))) })}
+                      onChange={(event) =>
+                        onUpdate(product.id, { stock: Math.max(0, Math.floor(Number(event.target.value))) })
+                      }
                     />
                   </label>
                   <label className="field">
@@ -113,7 +129,7 @@ export const InventoryEditor = ({
                       value={toLocalDateTime(product.availableAt)}
                       onChange={(event) => {
                         const date = event.target.value ? new Date(event.target.value) : null
-                        onUpdate(product.id, { availableAt: date ? date.toISOString() : undefined })
+                        onUpdate(product.id, { availableAt: date ? date.toISOString() : null })
                       }}
                     />
                   </label>
@@ -127,12 +143,17 @@ export const InventoryEditor = ({
             className="button button--outline"
             type="button"
             onClick={() => {
-              if (window.confirm('¿Restablecer todas las ediciones del catálogo con los datos actuales de demostración?')) onReset()
+              if (
+                window.confirm('¿Restablecer todas las ediciones del catálogo con los datos actuales de demostración?')
+              )
+                onReset()
             }}
           >
             Restablecer datos de demostración
           </button>
-          <button className="button button--dark" type="button" onClick={onClose}>Cerrar editor</button>
+          <button className="button button--dark" type="button" onClick={onClose}>
+            Cerrar editor
+          </button>
         </div>
       </div>
     </div>

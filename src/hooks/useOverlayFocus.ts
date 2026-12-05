@@ -12,7 +12,10 @@ const focusableSelector = [
 export const useOverlayFocus = (active: boolean, onClose: () => void) => {
   const panelRef = useRef<HTMLDivElement>(null)
   const closeRef = useRef(onClose)
-  closeRef.current = onClose
+
+  useEffect(() => {
+    closeRef.current = onClose
+  }, [onClose])
 
   useEffect(() => {
     if (!active) return
@@ -35,9 +38,7 @@ export const useOverlayFocus = (active: boolean, onClose: () => void) => {
 
       if (event.key !== 'Tab' || !panelRef.current) return
 
-      const focusable = Array.from(
-        panelRef.current.querySelectorAll<HTMLElement>(focusableSelector),
-      )
+      const focusable = Array.from(panelRef.current.querySelectorAll<HTMLElement>(focusableSelector))
       if (focusable.length === 0) {
         event.preventDefault()
         panelRef.current.focus()

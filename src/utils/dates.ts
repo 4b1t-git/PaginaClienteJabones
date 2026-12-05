@@ -1,9 +1,5 @@
 export const getNextWednesdayISO = (reference = new Date()) => {
-  const start = Date.UTC(
-    reference.getUTCFullYear(),
-    reference.getUTCMonth(),
-    reference.getUTCDate(),
-  )
+  const start = Date.UTC(reference.getUTCFullYear(), reference.getUTCMonth(), reference.getUTCDate())
   const weekday = new Date(start).getUTCDay()
   const offset = (3 - weekday + 7) % 7 || 7
 
@@ -20,18 +16,10 @@ export const formatDispatchDate = (isoDate: string) =>
 
 const getLocalDayNumber = (timestamp: number) => {
   const date = new Date(timestamp)
-  return Math.floor(Date.UTC(
-    date.getFullYear(),
-    date.getMonth(),
-    date.getDate(),
-  ) / 86400000)
+  return Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000)
 }
 
-export const getDailySelection = <T>(
-  items: readonly T[],
-  timestamp = Date.now(),
-  cycleStartTimestamp = 0,
-) => {
+export const getDailySelection = <T>(items: readonly T[], timestamp = Date.now(), cycleStartTimestamp = 0) => {
   if (items.length === 0) return undefined
 
   const elapsedDays = getLocalDayNumber(timestamp) - getLocalDayNumber(cycleStartTimestamp)

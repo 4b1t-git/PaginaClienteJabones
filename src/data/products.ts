@@ -1,24 +1,19 @@
 import type { CartItem, Product } from '../types'
-import { migrateLegacyImageUrl, publicAssetUrl } from '../utils/assets'
+import type { CatalogOverrides } from '../utils/catalogOverrides'
+import { publicAssetUrl } from '../utils/assets'
 
-export const CATALOG_STORAGE_KEY = 'field-and-form.catalog.v1'
+/** Stores only the inventory editor changes; the catalog itself always comes from `demoProducts`. */
+export const CATALOG_STORAGE_KEY = 'field-and-form.catalog-overrides.v2'
+/** Older versions stored the full catalog, which hid products added later. */
+export const LEGACY_CATALOG_STORAGE_KEY = 'field-and-form.catalog.v1'
 export const CART_STORAGE_KEY = 'field-and-form.cart.v1'
 
-const ROSA_CARMESI_ID = 'rosa-carmesi'
-const FLOR_SERENA_ID = 'flor-serena'
-const BRISA_BOTANICA_ID = 'brisa-botanica'
-const MAREA_AZUL_ID = 'marea-azul'
-const MAREA_AZUL_MINI_ID = 'marea-azul-mini'
-const JARDIN_VIOLETA_ID = 'jardin-violeta'
-const NOCHE_MINERAL_ID = 'noche-mineral'
-const LEGACY_ROSA_CARMESI_ID = 'olive-leaf'
-
 const futureDate = (days: number, hours = 0) =>
-  new Date(Date.now() + ((days * 24 + hours) * 60 * 60 * 1000)).toISOString()
+  new Date(Date.now() + (days * 24 + hours) * 60 * 60 * 1000).toISOString()
 
-export const getDemoProducts = (): Product[] => [
+export const demoProducts: readonly Product[] = [
   {
-    id: ROSA_CARMESI_ID,
+    id: 'rosa-carmesi',
     name: 'Rosa Carmesí',
     subtitle: 'Sebo de res · aceite de coco · rosa roja',
     description:
@@ -30,18 +25,18 @@ export const getDemoProducts = (): Product[] => [
     price: null,
     stock: 7,
     status: 'preview',
-    image: publicAssetUrl('images/rosa-carmesi/rosa-carmesi-front.png'),
+    image: publicAssetUrl('images/rosa-carmesi/rosa-carmesi-front.webp'),
     images: [
-      publicAssetUrl('images/rosa-carmesi/rosa-carmesi-front.png'),
-      publicAssetUrl('images/rosa-carmesi/rosa-carmesi-side-one.png'),
-      publicAssetUrl('images/rosa-carmesi/rosa-carmesi-back.png'),
-      publicAssetUrl('images/rosa-carmesi/rosa-carmesi-side-two.png'),
+      publicAssetUrl('images/rosa-carmesi/rosa-carmesi-front.webp'),
+      publicAssetUrl('images/rosa-carmesi/rosa-carmesi-side-one.webp'),
+      publicAssetUrl('images/rosa-carmesi/rosa-carmesi-back.webp'),
+      publicAssetUrl('images/rosa-carmesi/rosa-carmesi-side-two.webp'),
     ],
     imageAlt: 'Vista frontal del jabón artesanal Rosa Carmesí',
     accent: '#8f3449',
   },
   {
-    id: FLOR_SERENA_ID,
+    id: 'flor-serena',
     name: 'Flor Serena',
     subtitle: 'Sebo de res · aceite de coco · aceite de canola',
     description:
@@ -53,18 +48,18 @@ export const getDemoProducts = (): Product[] => [
     price: null,
     stock: 11,
     status: 'preview',
-    image: publicAssetUrl('images/flor-serena/flor-serena-front.png'),
+    image: publicAssetUrl('images/flor-serena/flor-serena-front.webp'),
     images: [
-      publicAssetUrl('images/flor-serena/flor-serena-front.png'),
-      publicAssetUrl('images/flor-serena/flor-serena-side-one.png'),
-      publicAssetUrl('images/flor-serena/flor-serena-back.png'),
-      publicAssetUrl('images/flor-serena/flor-serena-side-two.png'),
+      publicAssetUrl('images/flor-serena/flor-serena-front.webp'),
+      publicAssetUrl('images/flor-serena/flor-serena-side-one.webp'),
+      publicAssetUrl('images/flor-serena/flor-serena-back.webp'),
+      publicAssetUrl('images/flor-serena/flor-serena-side-two.webp'),
     ],
     imageAlt: 'Vista frontal del jabón artesanal Flor Serena',
     accent: '#bc7a43',
   },
   {
-    id: BRISA_BOTANICA_ID,
+    id: 'brisa-botanica',
     name: 'Brisa Botánica',
     subtitle: 'Sebo de res · aceite de coco · aceite de oliva',
     description:
@@ -76,18 +71,18 @@ export const getDemoProducts = (): Product[] => [
     price: null,
     stock: 10,
     status: 'preview',
-    image: publicAssetUrl('images/brisa-botanica/brisa-botanica-front.png'),
+    image: publicAssetUrl('images/brisa-botanica/brisa-botanica-front.webp'),
     images: [
-      publicAssetUrl('images/brisa-botanica/brisa-botanica-front.png'),
-      publicAssetUrl('images/brisa-botanica/brisa-botanica-side-one.png'),
-      publicAssetUrl('images/brisa-botanica/brisa-botanica-back.png'),
-      publicAssetUrl('images/brisa-botanica/brisa-botanica-side-two.png'),
+      publicAssetUrl('images/brisa-botanica/brisa-botanica-front.webp'),
+      publicAssetUrl('images/brisa-botanica/brisa-botanica-side-one.webp'),
+      publicAssetUrl('images/brisa-botanica/brisa-botanica-back.webp'),
+      publicAssetUrl('images/brisa-botanica/brisa-botanica-side-two.webp'),
     ],
     imageAlt: 'Vista frontal del jabón artesanal Brisa Botánica',
     accent: '#718568',
   },
   {
-    id: MAREA_AZUL_ID,
+    id: 'marea-azul',
     name: 'Marea Azul',
     subtitle: 'Sebo de res · aceite de coco · manteca de karité',
     description:
@@ -99,18 +94,18 @@ export const getDemoProducts = (): Product[] => [
     price: null,
     stock: 3,
     status: 'preview',
-    image: publicAssetUrl('images/marea-azul/marea-azul-front.png'),
+    image: publicAssetUrl('images/marea-azul/marea-azul-front.webp'),
     images: [
-      publicAssetUrl('images/marea-azul/marea-azul-front.png'),
-      publicAssetUrl('images/marea-azul/marea-azul-side-one.png'),
-      publicAssetUrl('images/marea-azul/marea-azul-back.png'),
-      publicAssetUrl('images/marea-azul/marea-azul-side-two.png'),
+      publicAssetUrl('images/marea-azul/marea-azul-front.webp'),
+      publicAssetUrl('images/marea-azul/marea-azul-side-one.webp'),
+      publicAssetUrl('images/marea-azul/marea-azul-back.webp'),
+      publicAssetUrl('images/marea-azul/marea-azul-side-two.webp'),
     ],
     imageAlt: 'Vista frontal del jabón artesanal Marea Azul, marmoleado en azul y blanco',
     accent: '#168ac0',
   },
   {
-    id: MAREA_AZUL_MINI_ID,
+    id: 'marea-azul-mini',
     name: 'Marea Azul Mini',
     subtitle: 'Sebo de res · aceite de coco · manteca de karité',
     description:
@@ -122,18 +117,18 @@ export const getDemoProducts = (): Product[] => [
     price: null,
     stock: 8,
     status: 'preview',
-    image: publicAssetUrl('images/marea-azul-mini/marea-azul-mini-front.png'),
+    image: publicAssetUrl('images/marea-azul-mini/marea-azul-mini-front.webp'),
     images: [
-      publicAssetUrl('images/marea-azul-mini/marea-azul-mini-front.png'),
-      publicAssetUrl('images/marea-azul-mini/marea-azul-mini-side-one.png'),
-      publicAssetUrl('images/marea-azul-mini/marea-azul-mini-back.png'),
-      publicAssetUrl('images/marea-azul-mini/marea-azul-mini-side-two.png'),
+      publicAssetUrl('images/marea-azul-mini/marea-azul-mini-front.webp'),
+      publicAssetUrl('images/marea-azul-mini/marea-azul-mini-side-one.webp'),
+      publicAssetUrl('images/marea-azul-mini/marea-azul-mini-back.webp'),
+      publicAssetUrl('images/marea-azul-mini/marea-azul-mini-side-two.webp'),
     ],
     imageAlt: 'Vista frontal del jabón artesanal Marea Azul Mini, marmoleado en azul y blanco',
     accent: '#4b91ad',
   },
   {
-    id: JARDIN_VIOLETA_ID,
+    id: 'jardin-violeta',
     name: 'Jardín Violeta',
     subtitle: 'Sebo de res · coco · oliva y canola',
     description:
@@ -145,18 +140,18 @@ export const getDemoProducts = (): Product[] => [
     price: null,
     stock: 7,
     status: 'preview',
-    image: publicAssetUrl('images/jardin-violeta/jardin-violeta-front.png'),
+    image: publicAssetUrl('images/jardin-violeta/jardin-violeta-front.webp'),
     images: [
-      publicAssetUrl('images/jardin-violeta/jardin-violeta-front.png'),
-      publicAssetUrl('images/jardin-violeta/jardin-violeta-side-one.png'),
-      publicAssetUrl('images/jardin-violeta/jardin-violeta-back.png'),
-      publicAssetUrl('images/jardin-violeta/jardin-violeta-side-two.png'),
+      publicAssetUrl('images/jardin-violeta/jardin-violeta-front.webp'),
+      publicAssetUrl('images/jardin-violeta/jardin-violeta-side-one.webp'),
+      publicAssetUrl('images/jardin-violeta/jardin-violeta-back.webp'),
+      publicAssetUrl('images/jardin-violeta/jardin-violeta-side-two.webp'),
     ],
     imageAlt: 'Vista frontal del jabón artesanal Jardín Violeta con relieve floral y marmoleado multicolor',
     accent: '#7d67a5',
   },
   {
-    id: NOCHE_MINERAL_ID,
+    id: 'noche-mineral',
     name: 'Noche Mineral',
     subtitle: 'Sebo de res · oliva · canola · rosa mosqueta',
     description:
@@ -168,12 +163,12 @@ export const getDemoProducts = (): Product[] => [
     price: null,
     stock: 12,
     status: 'preview',
-    image: publicAssetUrl('images/noche-mineral/noche-mineral-front.png'),
+    image: publicAssetUrl('images/noche-mineral/noche-mineral-front.webp'),
     images: [
-      publicAssetUrl('images/noche-mineral/noche-mineral-front.png'),
-      publicAssetUrl('images/noche-mineral/noche-mineral-side-one.png'),
-      publicAssetUrl('images/noche-mineral/noche-mineral-back.png'),
-      publicAssetUrl('images/noche-mineral/noche-mineral-side-two.png'),
+      publicAssetUrl('images/noche-mineral/noche-mineral-front.webp'),
+      publicAssetUrl('images/noche-mineral/noche-mineral-side-one.webp'),
+      publicAssetUrl('images/noche-mineral/noche-mineral-back.webp'),
+      publicAssetUrl('images/noche-mineral/noche-mineral-side-two.webp'),
     ],
     imageAlt: 'Vista frontal del jabón artesanal Noche Mineral, negro con vetas claras y acabado texturizado',
     accent: '#34393d',
@@ -203,7 +198,8 @@ export const getDemoProducts = (): Product[] => [
       'Sin fragancia y extra suave, con avena coloidal y manteca de cacao para una espuma delicada y cremosa.',
     story:
       'Creada para rutinas tranquilas: sin aceites esenciales, sin color añadido y con una fórmula deliberadamente breve.',
-    ingredients: 'Aceites saponificados de oliva y coco, manteca de cacao, leche de avena, avena coloidal y manzanilla.',
+    ingredients:
+      'Aceites saponificados de oliva y coco, manteca de cacao, leche de avena, avena coloidal y manzanilla.',
     weight: '105 g / 3,7 oz',
     price: 13,
     stock: 5,
@@ -216,8 +212,7 @@ export const getDemoProducts = (): Product[] => [
     id: 'charcoal-pine',
     name: 'Bosque nocturno',
     subtitle: 'Carbón activado · pino · pimienta negra',
-    description:
-      'Una barra oscura con aroma a bosque, carbón activado y un toque intenso de pimienta negra.',
+    description: 'Una barra oscura con aroma a bosque, carbón activado y un toque intenso de pimienta negra.',
     story:
       'Marmoleada a mano en moldes pequeños, para que cada corte tenga un patrón de cielo nocturno ligeramente distinto.',
     ingredients: 'Aceites saponificados de oliva y coco, carbón activado, pino, abeto y pimienta negra.',
@@ -233,16 +228,13 @@ export const getDemoProducts = (): Product[] => [
     id: 'citrus-sun',
     name: 'Sol cítrico',
     subtitle: 'Cúrcuma · naranja dulce · petitgrain',
-    description:
-      'Una barra dorada y luminosa con cúrcuma cálida y el frescor verde de las hojas cítricas.',
-    story:
-      'Una barra para la mañana inspirada en todo el huerto de cítricos: fruta, hoja y rama leñosa.',
+    description: 'Una barra dorada y luminosa con cúrcuma cálida y el frescor verde de las hojas cítricas.',
+    story: 'Una barra para la mañana inspirada en todo el huerto de cítricos: fruta, hoja y rama leñosa.',
     ingredients: 'Aceites saponificados de oliva y coco, cúrcuma, naranja dulce, petitgrain y litsea.',
     weight: '110 g / 3,9 oz',
     price: 14,
     stock: 18,
     status: 'coming-soon',
-    availableAt: futureDate(2, 6),
     image: publicAssetUrl('images/citrus-sun.svg'),
     imageAlt: 'Escena vectorial de un jabón amarillo con banda kraft, naranja seca, cáscara y hojas cítricas',
     accent: '#d18a38',
@@ -251,8 +243,7 @@ export const getDemoProducts = (): Product[] => [
     id: 'lavender-mist',
     name: 'Bruma de lavanda',
     subtitle: 'Lavanda · raíz de ancusa · caolín',
-    description:
-      'Una barra violeta de tono tenue, con espuma aterciopelada y un aroma limpio a lavanda, nunca dulce.',
+    description: 'Una barra violeta de tono tenue, con espuma aterciopelada y un aroma limpio a lavanda, nunca dulce.',
     story:
       'Teñida únicamente con aceite infusionado con raíz de ancusa, que cambia de azul a violeta mientras la barra se cura.',
     ingredients: 'Aceites saponificados de oliva y coco, caolín, raíz de ancusa y lavanda.',
@@ -266,140 +257,15 @@ export const getDemoProducts = (): Product[] => [
   },
 ]
 
-const legacyProductNames: Record<string, string> = {
-  'clay-calendula': 'Clay & Calendula',
-  'oat-milk': 'Quiet Oat',
-  'charcoal-pine': 'Night Grove',
-  'citrus-sun': 'Citrus Sun',
-  'lavender-mist': 'Lavender Mist',
-}
-
-export const localizeStoredProducts = (products: Product[]) => {
-  const localizedProducts = new Map(getDemoProducts().map((product) => [product.id, product]))
-  const hasRosaCarmesi = products.some((product) => product.id === ROSA_CARMESI_ID)
-  const hasFlorSerena = products.some((product) => product.id === FLOR_SERENA_ID)
-  const hasBrisaBotanica = products.some((product) => product.id === BRISA_BOTANICA_ID)
-  const hasMareaAzul = products.some((product) => product.id === MAREA_AZUL_ID)
-  const hasMareaAzulMini = products.some((product) => product.id === MAREA_AZUL_MINI_ID)
-  const hasJardinVioleta = products.some((product) => product.id === JARDIN_VIOLETA_ID)
-  const hasNocheMineral = products.some((product) => product.id === NOCHE_MINERAL_ID)
-
-  let localizedCatalog = products.flatMap((product) => {
-    if (product.id === LEGACY_ROSA_CARMESI_ID) {
-      return hasRosaCarmesi ? [] : [localizedProducts.get(ROSA_CARMESI_ID)!]
-    }
-
-    const localized = localizedProducts.get(product.id)
-    const image = migrateLegacyImageUrl(product.image)
-    const images = product.images?.map(migrateLegacyImageUrl)
-    if (!localized) return [{ ...product, image, images }]
-
-    const hasLegacyName = product.name === legacyProductNames[product.id]
-    const hasPreviousMareaStock =
-      (product.id === MAREA_AZUL_ID || product.id === MAREA_AZUL_MINI_ID) && product.stock === 10
-    const hasPreviousJardinStock = product.id === JARDIN_VIOLETA_ID && product.stock === 0
-    const hasPreviousNocheStock = product.id === NOCHE_MINERAL_ID && product.stock === 0
-    const hasManagedPhotoGallery =
-      product.id === ROSA_CARMESI_ID ||
-      product.id === MAREA_AZUL_ID ||
-      product.id === MAREA_AZUL_MINI_ID ||
-      product.id === JARDIN_VIOLETA_ID ||
-      product.id === NOCHE_MINERAL_ID
-
-    return [{
-      ...product,
-      image: hasManagedPhotoGallery ? localized.image : image,
-      images: hasManagedPhotoGallery ? localized.images : images,
-      name: hasLegacyName ? localized.name : product.name,
-      subtitle: localized.subtitle,
-      description: localized.description,
-      story: localized.story,
-      ingredients: localized.ingredients,
-      weight: hasLegacyName || product.weight === undefined ? localized.weight : product.weight,
-      price: product.price === undefined ? localized.price : product.price,
-      stock: hasPreviousMareaStock || hasPreviousJardinStock || hasPreviousNocheStock
-        ? localized.stock
-        : product.stock,
-      imageAlt: localized.imageAlt,
-    }]
-  })
-
-  if (!hasFlorSerena) {
-    const florSerena = localizedProducts.get(FLOR_SERENA_ID)!
-    const rosaCarmesiIndex = localizedCatalog.findIndex((product) => product.id === ROSA_CARMESI_ID)
-    const insertionIndex = rosaCarmesiIndex === -1 ? localizedCatalog.length : rosaCarmesiIndex + 1
-
-    localizedCatalog = [
-      ...localizedCatalog.slice(0, insertionIndex),
-      florSerena,
-      ...localizedCatalog.slice(insertionIndex),
-    ]
-  }
-
-  if (!hasBrisaBotanica) {
-    const brisaBotanica = localizedProducts.get(BRISA_BOTANICA_ID)!
-    const florSerenaIndex = localizedCatalog.findIndex((product) => product.id === FLOR_SERENA_ID)
-    const insertionIndex = florSerenaIndex === -1 ? localizedCatalog.length : florSerenaIndex + 1
-
-    localizedCatalog = [
-      ...localizedCatalog.slice(0, insertionIndex),
-      brisaBotanica,
-      ...localizedCatalog.slice(insertionIndex),
-    ]
-  }
-
-  if (!hasMareaAzul) {
-    const mareaAzul = localizedProducts.get(MAREA_AZUL_ID)!
-    const brisaBotanicaIndex = localizedCatalog.findIndex((product) => product.id === BRISA_BOTANICA_ID)
-    const insertionIndex = brisaBotanicaIndex === -1 ? localizedCatalog.length : brisaBotanicaIndex + 1
-
-    localizedCatalog = [
-      ...localizedCatalog.slice(0, insertionIndex),
-      mareaAzul,
-      ...localizedCatalog.slice(insertionIndex),
-    ]
-  }
-
-  if (!hasMareaAzulMini) {
-    const mareaAzulMini = localizedProducts.get(MAREA_AZUL_MINI_ID)!
-    const mareaAzulIndex = localizedCatalog.findIndex((product) => product.id === MAREA_AZUL_ID)
-    const insertionIndex = mareaAzulIndex === -1 ? localizedCatalog.length : mareaAzulIndex + 1
-
-    localizedCatalog = [
-      ...localizedCatalog.slice(0, insertionIndex),
-      mareaAzulMini,
-      ...localizedCatalog.slice(insertionIndex),
-    ]
-  }
-
-  if (!hasJardinVioleta) {
-    const jardinVioleta = localizedProducts.get(JARDIN_VIOLETA_ID)!
-    const mareaAzulMiniIndex = localizedCatalog.findIndex((product) => product.id === MAREA_AZUL_MINI_ID)
-    const insertionIndex = mareaAzulMiniIndex === -1 ? localizedCatalog.length : mareaAzulMiniIndex + 1
-
-    localizedCatalog = [
-      ...localizedCatalog.slice(0, insertionIndex),
-      jardinVioleta,
-      ...localizedCatalog.slice(insertionIndex),
-    ]
-  }
-
-  if (hasNocheMineral) return localizedCatalog
-
-  const nocheMineral = localizedProducts.get(NOCHE_MINERAL_ID)!
-  const jardinVioletaIndex = localizedCatalog.findIndex((product) => product.id === JARDIN_VIOLETA_ID)
-  const insertionIndex = jardinVioletaIndex === -1 ? localizedCatalog.length : jardinVioletaIndex + 1
-
-  return [
-    ...localizedCatalog.slice(0, insertionIndex),
-    nocheMineral,
-    ...localizedCatalog.slice(insertionIndex),
-  ]
-}
+/**
+ * Edits saved on a visitor's first visit. Sol cítrico gets a release date a little over two days away,
+ * so the countdown is visible; it stays fixed for that visitor until they reset the demo data.
+ */
+export const getInitialCatalogOverrides = (): CatalogOverrides => ({
+  'citrus-sun': { availableAt: futureDate(2, 6) },
+})
 
 export const restoreStoredCart = (items: CartItem[]) => {
-  const productIds = new Set(getDemoProducts().map((product) => product.id))
-  return items.filter(
-    (item) => productIds.has(item.productId) && Number.isInteger(item.quantity) && item.quantity > 0,
-  )
+  const productIds = new Set(demoProducts.map((product) => product.id))
+  return items.filter((item) => productIds.has(item.productId) && Number.isInteger(item.quantity) && item.quantity > 0)
 }

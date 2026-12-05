@@ -26,9 +26,7 @@ export const hasProductPrice = (value: number | null | undefined): value is numb
   typeof value === 'number' && Number.isFinite(value) && value >= 0
 
 export const isProductPurchasable = (product: Product, now: number) =>
-  getEffectiveStatus(product, now) === 'available' &&
-  hasProductPrice(product.price) &&
-  Boolean(product.weight?.trim())
+  getEffectiveStatus(product, now) === 'available' && hasProductPrice(product.price) && Boolean(product.weight?.trim())
 
 export const getCountdown = (availableAt: string | undefined, now: number): CountdownParts => {
   const target = availableAt ? new Date(availableAt).getTime() : Number.NaN
